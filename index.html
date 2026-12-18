@@ -6,7 +6,7 @@
 
   <!-- SEO Primaria -->
   <title>Business Kit Italia | Preventivi, Fatture PDF Gratis & Calcolatore P.IVA 2026</title>
-  <meta name="description" content="Strumenti gratuiti senza registrazione per freelance e partite IVA in Italia: genera preventivi e fatture PDF istantanei e calcola il netto reale tra regime forfettario e ordinario 2026." />
+  <meta name="description" content="Strumenti gratuiti senza registrazione per freelance e partite IVA in Italia: genera preventivi e fatture PDF istantanei, riepilogo contabile e calcolatore netto regime forfettario e ordinario 2026." />
   <meta name="keywords" content="generatore preventivi pdf gratis, creare fatture pdf gratis, calcolatore partita iva forfettario 2026, simulatore netto partita iva ordinario, coefficienti ateco, marca da bollo fattura forfettaria" />
   <meta name="author" content="NG Web Designer" />
   <meta name="robots" content="index, follow" />
@@ -37,7 +37,7 @@
         "@type": "WebApplication",
         "name": "Business Kit Italia",
         "url": "https://tool.ngwebdesigner.com/",
-        "description": "Suite gratuita per freelance, artigiani e piccole imprese in Italia: generatore istantaneo di preventivi e fatture PDF e simulatore netto Partita IVA Forfettario e Ordinario.",
+        "description": "Suite gratuita per freelance, artigiani e piccole imprese in Italia: generatore istantaneo di preventivi e fatture PDF, riepilogo contabile locale e simulatore netto Partita IVA Forfettario e Ordinario.",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "All",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
@@ -152,8 +152,8 @@
 
   <!-- HEADER -->
   <header class="bg-white/95 backdrop-blur-sm border-b border-slate-200 sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-col md:flex-row items-center justify-between gap-3">
-      <div class="flex items-center justify-between w-full md:w-auto gap-4">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-col lg:flex-row items-center justify-between gap-3">
+      <div class="flex items-center justify-between w-full lg:w-auto gap-4">
         <div class="flex items-center gap-2.5 group">
           <a href="#" class="flex items-center group">
             <img src="./Immagini/logotool1.jpeg" alt="Business Kit Italia by NG Web Designer" class="h-11 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]">
@@ -172,15 +172,18 @@
         </div>
       </div>
 
-      <nav aria-label="Strumenti principali" class="flex items-center gap-1.5 w-full md:w-auto bg-slate-100 p-1 rounded-xl">
-        <button onclick="switchMainTab('quote')" id="tab-quote" class="flex-1 md:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 text-white shadow-sm transition-all duration-200 cursor-pointer" data-i18n="nav_quote">
-          1. Preventivi PDF
+      <nav aria-label="Strumenti principali" class="grid grid-cols-2 sm:flex items-center gap-1.5 w-full lg:w-auto bg-slate-100 p-1 rounded-xl">
+        <button onclick="switchMainTab('quote')" id="tab-quote" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 text-white shadow-sm transition-all duration-200 cursor-pointer whitespace-nowrap" data-i18n="nav_quote">
+          1. Preventivi
         </button>
-        <button onclick="switchMainTab('invoice')" id="tab-invoice" class="flex-1 md:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition-all duration-200 cursor-pointer" data-i18n="nav_invoice">
-          2. Fatture PDF
+        <button onclick="switchMainTab('invoice')" id="tab-invoice" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition-all duration-200 cursor-pointer whitespace-nowrap" data-i18n="nav_invoice">
+          2. Fatture
         </button>
-        <button onclick="switchMainTab('tax')" id="tab-tax" class="flex-1 md:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition-all duration-200 cursor-pointer" data-i18n="nav_tax">
-          3. Simulatore P.IVA
+        <button onclick="switchMainTab('summary')" id="tab-summary" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition-all duration-200 cursor-pointer whitespace-nowrap" data-i18n="nav_summary">
+          3. Riepilogo
+        </button>
+        <button onclick="switchMainTab('tax')" id="tab-tax" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition-all duration-200 cursor-pointer whitespace-nowrap" data-i18n="nav_tax">
+          4. Simulatore
         </button>
       </nav>
     </div>
@@ -189,10 +192,10 @@
   <!-- MAIN -->
   <main class="max-w-6xl mx-auto w-full px-4 py-8 flex-grow">
     <div class="sr-only">
-      <h1>Business Kit Italia: Generatore Gratuito di Preventivi e Fatture PDF e Calcolatore Netto Partita IVA 2026</h1>
+      <h1>Business Kit Italia: Generatore Gratuito di Preventivi e Fatture PDF, Riepilogo Contabile e Calcolatore Netto Partita IVA 2026</h1>
     </div>
 
-    <!-- STRUMENTI 1 & 2 -->
+    <!-- STRUMENTI 1 & 2: PREVENTIVI & FATTURE -->
     <section id="section-doc" class="space-y-6 animate-section">
       <div class="max-w-2xl">
         <span id="docBadge" class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold mb-2">
@@ -275,20 +278,44 @@
             <div id="docRowsEditor" class="space-y-2"></div>
           </div>
 
-          <!-- Sconto Globale -->
+          <!-- Sconti Multipli a Righe -->
           <div class="pt-2 border-t border-slate-100 space-y-2">
-            <span class="text-xs font-extrabold text-blue-600 uppercase block">Sconto sul Totale (Opzionale)</span>
-            <div class="grid grid-cols-12 gap-2">
-              <input type="number" id="docDiscountValue" value="0" min="0" step="1" oninput="updateDocPreview()"
-                placeholder="Es. 10"
-                class="col-span-5 bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs font-semibold focus:outline-none focus:border-blue-600 transition" />
-              <select id="docDiscountType" onchange="updateDocPreview()"
-                class="col-span-3 bg-slate-50 border border-slate-300 rounded-lg px-2 py-2 text-xs font-bold focus:outline-none focus:border-blue-600 transition">
-                <option value="percent" selected>%</option>
-                <option value="fixed">€</option>
-              </select>
-              <input type="text" id="docDiscountLabel" placeholder="Motivo (es. Promo)" oninput="updateDocPreview()"
-                class="col-span-4 bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-2 text-xs focus:outline-none focus:border-blue-600 transition" />
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-extrabold text-blue-600 uppercase">Sconti sul Totale (Opzionale)</span>
+              <button type="button" onclick="addDiscountRow()" class="text-xs font-bold text-blue-600 hover:underline cursor-pointer transition">+ Aggiungi sconto</button>
+            </div>
+            <div id="docDiscountsEditor" class="space-y-2"></div>
+          </div>
+
+          <!-- Quadro Contabile Interno (Solo per te, NON nel PDF) -->
+          <div class="pt-2 border-t border-slate-100 space-y-2">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2.5">
+              <div class="flex justify-between items-center gap-2">
+                <div>
+                  <span class="text-xs font-extrabold text-slate-800 uppercase block">Quadro Contabile (Uso interno)</span>
+                  <span class="text-[10px] text-slate-500">Non viene stampato nel PDF cliente</span>
+                </div>
+                <button type="button" onclick="addExpenseRow()" class="text-xs font-bold text-rose-600 hover:underline cursor-pointer transition shrink-0">+ Aggiungi spesa</button>
+              </div>
+              <div id="docExpensesEditor" class="space-y-2"></div>
+              <div id="accountingSummary" class="pt-2 border-t border-slate-200 text-[11px] space-y-1">
+                <div class="flex justify-between text-slate-600">
+                  <span>Ricavo netto (imponibile scontato):</span>
+                  <span id="accRevenue" class="font-bold text-slate-900">0,00 €</span>
+                </div>
+                <div class="flex justify-between text-slate-600">
+                  <span>Totale spese sostenute:</span>
+                  <span id="accExpenses" class="font-bold text-rose-600">- 0,00 €</span>
+                </div>
+                <div class="flex justify-between items-center pt-1.5 border-t border-slate-200">
+                  <span class="font-extrabold text-slate-800">Ti rimane (Utile lordo):</span>
+                  <span id="accProfit" class="text-sm font-extrabold text-emerald-600">0,00 €</span>
+                </div>
+                <div class="flex justify-between text-[10px] text-slate-500">
+                  <span>Margine stimato:</span>
+                  <span id="accMargin" class="font-bold">0%</span>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -369,7 +396,10 @@
           <div class="pt-3 border-t border-slate-100 space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-xs font-extrabold text-slate-800 uppercase">Archivio Locale (Bozze & Stati)</span>
-              <span id="archiveCount" class="text-[11px] font-bold text-slate-400">0</span>
+              <div class="flex items-center gap-2">
+                <span id="archiveCount" class="text-[11px] font-bold text-slate-400">0</span>
+                <button type="button" onclick="switchMainTab('summary')" class="text-[10px] font-bold text-blue-600 hover:underline cursor-pointer">Vedi riepilogo →</button>
+              </div>
             </div>
             <ul id="archiveList" class="space-y-1.5 max-h-52 overflow-y-auto pr-1"></ul>
           </div>
@@ -469,7 +499,95 @@
       </div>
     </section>
 
-    <!-- STRUMENTO 3: SIMULATORE + CALCOLATORE TARIFFA ORARIA -->
+    <!-- STRUMENTO 3: RIEPILOGO ARCHIVIO -->
+    <section id="section-summary" class="hidden space-y-6 animate-section">
+      <div class="max-w-3xl">
+        <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold mb-2">
+          PANORAMICA LOCALE • SOLO SUL TUO DISPOSITIVO
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          Riepilogo Fatturato, Spese & Utile
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-1">
+          Tutti i dati letti in tempo reale dal tuo archivio locale: incassato, da incassare, spese sostenute e margine netto lordo.
+        </p>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 card-shadow">
+          <span class="text-[10px] font-bold uppercase text-slate-500 block">Totale Fatturato</span>
+          <span id="sumTotalBilled" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1 block">0,00 €</span>
+          <span class="text-[10px] text-slate-400">Emessa + Pagato</span>
+        </div>
+        <div class="bg-white border border-emerald-200 rounded-2xl p-4 card-shadow">
+          <span class="text-[10px] font-bold uppercase text-emerald-700 block">Incassato</span>
+          <span id="sumPaid" class="text-xl sm:text-2xl font-extrabold text-emerald-600 mt-1 block">0,00 €</span>
+          <span class="text-[10px] text-slate-400">Stato: Pagato</span>
+        </div>
+        <div class="bg-white border border-blue-200 rounded-2xl p-4 card-shadow">
+          <span class="text-[10px] font-bold uppercase text-blue-700 block">Da Incassare</span>
+          <span id="sumPending" class="text-xl sm:text-2xl font-extrabold text-blue-600 mt-1 block">0,00 €</span>
+          <span class="text-[10px] text-slate-400">Stato: Emessa</span>
+        </div>
+        <div class="bg-white border border-rose-200 rounded-2xl p-4 card-shadow">
+          <span class="text-[10px] font-bold uppercase text-rose-700 block">Spese Interne</span>
+          <span id="sumExpenses" class="text-xl sm:text-2xl font-extrabold text-rose-600 mt-1 block">0,00 €</span>
+          <span class="text-[10px] text-slate-400">Documenti filtrati</span>
+        </div>
+        <div class="col-span-2 lg:col-span-1 bg-slate-900 text-white rounded-2xl p-4 shadow-lg">
+          <span class="text-[10px] font-bold uppercase text-emerald-400 block">Utile Lordo Stimato</span>
+          <span id="sumProfit" class="text-xl sm:text-2xl font-extrabold text-white mt-1 block">0,00 €</span>
+          <span id="sumMarginLabel" class="text-[10px] text-slate-300">Margine: 0%</span>
+        </div>
+      </div>
+
+      <!-- Filtri -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 card-shadow grid grid-cols-1 sm:grid-cols-4 gap-3">
+        <input type="text" id="sumSearch" placeholder="Cerca cliente o N°..." oninput="renderSummaryView()"
+          class="bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs font-semibold focus:outline-none focus:border-blue-600" />
+        <select id="sumFilterType" onchange="renderSummaryView()" class="bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs font-bold">
+          <option value="all">Tutti i documenti</option>
+          <option value="invoice">Solo Fatture</option>
+          <option value="quote">Solo Preventivi</option>
+        </select>
+        <select id="sumFilterStatus" onchange="renderSummaryView()" class="bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs font-bold">
+          <option value="all">Tutti gli stati</option>
+          <option value="Pagato">Pagato</option>
+          <option value="Emessa">Emessa</option>
+          <option value="Bozza">Bozza</option>
+        </select>
+        <select id="sumFilterYear" onchange="renderSummaryView()" class="bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs font-bold">
+          <option value="all">Tutti gli anni</option>
+        </select>
+      </div>
+
+      <!-- Tabella Riepilogo -->
+      <div class="bg-white border border-slate-200 rounded-2xl card-shadow overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[700px]">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase text-slate-500">
+                <th class="px-4 py-3 font-bold">Documento</th>
+                <th class="px-4 py-3 font-bold">Cliente</th>
+                <th class="px-4 py-3 font-bold">Data</th>
+                <th class="px-4 py-3 font-bold">Stato</th>
+                <th class="px-4 py-3 font-bold text-right">Totale</th>
+                <th class="px-4 py-3 font-bold text-right">Spese</th>
+                <th class="px-4 py-3 font-bold text-right">Utile</th>
+                <th class="px-4 py-3 font-bold text-right">Azioni</th>
+              </tr>
+            </thead>
+            <tbody id="summaryTableBody" class="divide-y divide-slate-100 text-xs"></tbody>
+          </table>
+        </div>
+        <div id="summaryEmptyState" class="hidden p-8 text-center text-xs text-slate-500">
+          Nessun documento corrisponde ai filtri selezionati. Salva un preventivo o una fattura in archivio per vederli qui.
+        </div>
+      </div>
+    </section>
+
+    <!-- STRUMENTO 4: SIMULATORE + CALCOLATORE TARIFFA ORARIA -->
     <section id="section-tax" class="hidden space-y-8 animate-section">
       <div class="max-w-3xl">
         <span class="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold mb-2" data-i18n="tax_badge">AGGIORNATO NORMATIVA ITALIA 2026</span>
@@ -713,7 +831,7 @@
 
     const i18n = {
       it: {
-        nav_quote: "1. Preventivi PDF", nav_invoice: "2. Fatture PDF", nav_tax: "3. Simulatore P.IVA",
+        nav_quote: "1. Preventivi", nav_invoice: "2. Fatture", nav_summary: "3. Riepilogo", nav_tax: "4. Simulatore",
         q_date: "Data", q_logo_sec: "Logo Aziendale (Opzionale)", q_logo_upload: "📁 Carica immagine logo (PNG, JPG)", q_logo_remove: "Rimuovi logo",
         q_sender_sec: "I Tuoi Dati (Fornitore)", q_export_profile: "⬇ Esporta", q_import_profile: "⬆ Carica",
         q_client_sec: "Dati Cliente (Destinatario)", q_items_sec: "Voci del Documento", q_add_row: "+ Aggiungi riga",
@@ -744,7 +862,7 @@
         toast_exported: "✓ Profilo (dati + logo) esportato con successo!", toast_imported: "✓ Profilo caricato e applicato con successo!", toast_import_err: "✕ File non valido. Seleziona un file .json esportato da Business Kit."
       },
       en: {
-        nav_quote: "1. PDF Quotes", nav_invoice: "2. PDF Invoices", nav_tax: "3. Italy Tax Simulator",
+        nav_quote: "1. Quotes", nav_invoice: "2. Invoices", nav_summary: "3. Summary", nav_tax: "4. Simulator",
         q_date: "Date", q_logo_sec: "Company Logo (Optional)", q_logo_upload: "📁 Upload logo image (PNG, JPG)", q_logo_remove: "Remove logo",
         q_sender_sec: "Your Business Details", q_export_profile: "⬇ Export", q_import_profile: "⬆ Load",
         q_client_sec: "Client Details", q_items_sec: "Document Line Items", q_add_row: "+ Add item",
@@ -792,14 +910,19 @@
 
     function switchMainTab(tab) {
       const secDoc = document.getElementById('section-doc');
+      const secSummary = document.getElementById('section-summary');
       const secTax = document.getElementById('section-tax');
-      ['tab-quote', 'tab-invoice', 'tab-tax'].forEach(id => {
-        document.getElementById(id).className = 'flex-1 md:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition-all duration-200 cursor-pointer';
+
+      ['tab-quote', 'tab-invoice', 'tab-summary', 'tab-tax'].forEach(id => {
+        document.getElementById(id).className = 'px-3 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition-all duration-200 cursor-pointer whitespace-nowrap';
       });
-      document.getElementById(`tab-${tab}`).className = 'flex-1 md:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 text-white shadow-sm transition-all duration-200 cursor-pointer';
+      document.getElementById(`tab-${tab}`).className = 'px-3 py-2 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 text-white shadow-sm transition-all duration-200 cursor-pointer whitespace-nowrap';
+
+      secDoc.classList.add('hidden');
+      secSummary.classList.add('hidden');
+      secTax.classList.add('hidden');
 
       if (tab === 'quote' || tab === 'invoice') {
-        secTax.classList.add('hidden');
         secDoc.classList.remove('hidden');
         currentDocMode = tab;
         const numInput = document.getElementById('docNumber');
@@ -807,8 +930,11 @@
         if (tab === 'quote' && numInput.value.startsWith('FATT-')) numInput.value = numInput.value.replace('FATT-', 'PREV-');
         updateDocTextsByMode();
         updateDocPreview();
+      } else if (tab === 'summary') {
+        secSummary.classList.remove('hidden');
+        populateSummaryYears();
+        renderSummaryView();
       } else {
-        secDoc.classList.add('hidden');
         secTax.classList.remove('hidden');
         calculateTaxSim();
       }
@@ -975,11 +1101,18 @@
       { desc: "Configurazione Dominio, Hosting e SEO Base", qty: 1, price: 150 }
     ];
 
+    let docDiscounts = [];
+    let docExpenses = [];
+
     function initDocEditor() {
       document.getElementById('docDate').value = new Date().toISOString().split('T')[0];
       loadSenderData();
       renderDocRowsEditor();
+      renderDiscountRowsEditor();
+      renderExpenseRowsEditor();
       renderArchive();
+      populateSummaryYears();
+      renderSummaryView();
       updateDocTextsByMode();
       updateDocPreview();
     }
@@ -1005,6 +1138,102 @@
     function removeDocRow(i) { if (docItems.length > 1) { docItems.splice(i, 1); renderDocRowsEditor(false); updateDocPreview(); } }
     function updateItemField(i, field, val) { docItems[i][field] = field === 'desc' ? val : (parseFloat(val) || 0); updateDocPreview(); }
 
+    // SCONTI MULTIPLI A RIGHE
+    function renderDiscountRowsEditor(animateLast = false) {
+      const container = document.getElementById('docDiscountsEditor');
+      container.innerHTML = '';
+      if (docDiscounts.length === 0) {
+        container.innerHTML = `<p class="text-[11px] text-slate-400 italic">Nessuno sconto applicato. Premi "+ Aggiungi sconto" per inserirne uno o più.</p>`;
+        return;
+      }
+      docDiscounts.forEach((d, index) => {
+        const isLast = animateLast && index === docDiscounts.length - 1;
+        const row = document.createElement('div');
+        row.className = `grid grid-cols-12 gap-1.5 items-center bg-slate-50 p-2 rounded-lg border border-slate-200 ${isLast ? 'animate-row' : ''}`;
+        row.innerHTML = `
+          <input type="text" value="${escapeHtml(d.label)}" placeholder="Motivo (es. Promo)" oninput="updateDiscountField(${index}, 'label', this.value)" class="col-span-5 bg-white border border-slate-300 rounded px-2 py-1.5 text-xs" />
+          <input type="number" value="${d.value}" min="0" step="1" oninput="updateDiscountField(${index}, 'value', this.value)" class="col-span-3 bg-white border border-slate-300 rounded px-2 py-1.5 text-xs text-right" />
+          <select onchange="updateDiscountField(${index}, 'type', this.value)" class="col-span-3 bg-white border border-slate-300 rounded px-1.5 py-1.5 text-xs font-bold">
+            <option value="percent" ${d.type === 'percent' ? 'selected' : ''}>%</option>
+            <option value="fixed" ${d.type === 'fixed' ? 'selected' : ''}>€</option>
+          </select>
+          <button type="button" onclick="removeDiscountRow(${index})" class="col-span-1 text-rose-500 hover:text-rose-700 font-bold text-xs text-center cursor-pointer">✕</button>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function addDiscountRow() {
+      docDiscounts.push({ label: "", value: 0, type: "percent" });
+      renderDiscountRowsEditor(true);
+      updateDocPreview();
+    }
+    function removeDiscountRow(i) {
+      docDiscounts.splice(i, 1);
+      renderDiscountRowsEditor(false);
+      updateDocPreview();
+    }
+    function updateDiscountField(i, field, val) {
+      docDiscounts[i][field] = field === 'value' ? Math.max(0, parseFloat(val) || 0) : val;
+      updateDocPreview();
+    }
+
+    // QUADRO CONTABILE INTERNO (SPESE)
+    function renderExpenseRowsEditor(animateLast = false) {
+      const container = document.getElementById('docExpensesEditor');
+      container.innerHTML = '';
+      if (docExpenses.length === 0) {
+        container.innerHTML = `<p class="text-[11px] text-slate-400 italic">Nessuna spesa inserita per questo documento.</p>`;
+        return;
+      }
+      docExpenses.forEach((exp, index) => {
+        const isLast = animateLast && index === docExpenses.length - 1;
+        const row = document.createElement('div');
+        row.className = `grid grid-cols-12 gap-1.5 items-center bg-white p-2 rounded-lg border border-slate-200 ${isLast ? 'animate-row' : ''}`;
+        row.innerHTML = `
+          <input type="text" value="${escapeHtml(exp.label)}" placeholder="Es. Dominio, ads, materiale..." oninput="updateExpenseField(${index}, 'label', this.value)" class="col-span-8 bg-slate-50 border border-slate-300 rounded px-2 py-1.5 text-xs" />
+          <input type="number" value="${exp.amount}" min="0" step="1" oninput="updateExpenseField(${index}, 'amount', this.value)" class="col-span-3 bg-slate-50 border border-slate-300 rounded px-2 py-1.5 text-xs text-right" />
+          <button type="button" onclick="removeExpenseRow(${index})" class="col-span-1 text-rose-500 hover:text-rose-700 font-bold text-xs text-center cursor-pointer">✕</button>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function addExpenseRow() {
+      docExpenses.push({ label: "", amount: 0 });
+      renderExpenseRowsEditor(true);
+      updateDocPreview();
+    }
+    function removeExpenseRow(i) {
+      docExpenses.splice(i, 1);
+      renderExpenseRowsEditor(false);
+      updateDocPreview();
+    }
+    function updateExpenseField(i, field, val) {
+      docExpenses[i][field] = field === 'amount' ? Math.max(0, parseFloat(val) || 0) : val;
+      updateAccountingSummary();
+    }
+
+    function getExpensesTotal(expensesArr) {
+      if (!Array.isArray(expensesArr)) return 0;
+      return expensesArr.reduce((sum, e) => sum + (parseFloat(e.amount) || 0), 0);
+    }
+
+    function updateAccountingSummary(discountedRevenue) {
+      const revenue = discountedRevenue !== undefined ? discountedRevenue : (window._lastDiscountedSubtotal || 0);
+      window._lastDiscountedSubtotal = revenue;
+      const totalExpenses = getExpensesTotal(docExpenses);
+      const profit = revenue - totalExpenses;
+      const margin = revenue > 0 ? Math.round((profit / revenue) * 100) : 0;
+
+      document.getElementById('accRevenue').textContent = formatCurrency(revenue);
+      document.getElementById('accExpenses').textContent = '- ' + formatCurrency(totalExpenses);
+      const profitEl = document.getElementById('accProfit');
+      profitEl.textContent = formatCurrency(profit);
+      profitEl.className = profit >= 0 ? 'text-sm font-extrabold text-emerald-600' : 'text-sm font-extrabold text-rose-600';
+      document.getElementById('accMargin').textContent = margin + '%';
+    }
+
     function formatCurrency(num) {
       return num.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
     }
@@ -1029,7 +1258,7 @@
       }
 
       if (currentDocMode !== 'invoice') {
-        warnEl.textContent = "ℹ Il QR Code bonifico SEPA viene mostrato sull'anteprima e sul PDF solo quando sei su 2. Fatture PDF.";
+        warnEl.textContent = "ℹ Il QR Code bonifico SEPA viene mostrato sull'anteprima e sul PDF solo quando sei su 2. Fatture.";
         qrBox.classList.add('hidden');
         qrBox.classList.remove('flex');
         return;
@@ -1091,22 +1320,32 @@
       const breakdownEl = document.getElementById('prevBreakdownRows');
       breakdownEl.innerHTML = '';
 
-      // Calcolo sconto globale
-      const discVal = Math.max(0, parseFloat(document.getElementById('docDiscountValue')?.value) || 0);
-      const discType = document.getElementById('docDiscountType')?.value || 'percent';
-      const discLabel = (document.getElementById('docDiscountLabel')?.value || '').trim();
-      const rawDiscount = discType === 'percent' ? subtotal * (discVal / 100) : discVal;
-      const discountAmount = Math.min(subtotal, rawDiscount);
-      const discountedSubtotal = Math.max(0, subtotal - discountAmount);
+      // Calcolo sconti multipli
+      let runningTotal = subtotal;
+      const appliedDiscounts = [];
+      docDiscounts.forEach(d => {
+        const val = Math.max(0, parseFloat(d.value) || 0);
+        if (val <= 0 || runningTotal <= 0) return;
+        const amount = d.type === 'percent' ? subtotal * (val / 100) : val;
+        const clamped = Math.min(runningTotal, amount);
+        if (clamped > 0) {
+          runningTotal -= clamped;
+          const label = (d.label || '').trim();
+          const desc = label
+            ? `Sconto (${escapeHtml(label)})`
+            : (d.type === 'percent' ? `Sconto (${val}%)` : 'Sconto');
+          appliedDiscounts.push({ desc, amount: clamped });
+        }
+      });
 
+      const discountedSubtotal = Math.max(0, runningTotal);
       let finalTotal = discountedSubtotal;
-      const discName = discLabel ? `Sconto (${escapeHtml(discLabel)})` : (discType === 'percent' ? `Sconto (${discVal}%)` : 'Sconto');
 
-      if (discountAmount > 0) {
-        breakdownEl.innerHTML += `
-          <div class="flex justify-between"><span>Subtotale:</span><span class="font-semibold">${formatCurrency(subtotal)}</span></div>
-          <div class="flex justify-between text-emerald-600"><span>${discName}:</span><span class="font-semibold">- ${formatCurrency(discountAmount)}</span></div>
-        `;
+      if (appliedDiscounts.length > 0) {
+        breakdownEl.innerHTML += `<div class="flex justify-between"><span>Subtotale:</span><span class="font-semibold">${formatCurrency(subtotal)}</span></div>`;
+        appliedDiscounts.forEach(ad => {
+          breakdownEl.innerHTML += `<div class="flex justify-between text-emerald-600"><span>${ad.desc}:</span><span class="font-semibold">- ${formatCurrency(ad.amount)}</span></div>`;
+        });
       }
 
       if (currentDocRegime === 'forfettario') {
@@ -1141,6 +1380,8 @@
       document.getElementById('prevGrandTotal').textContent = formatCurrency(finalTotal);
       document.getElementById('prevNotes').textContent = document.getElementById('docNotesInput').value;
 
+      updateAccountingSummary(discountedSubtotal);
+
       const ibanInputVal = document.getElementById('docIbanInput').value;
       renderSepaQr(ibanInputVal, senderName, finalTotal, `${docNum} - ${clientName}`);
       updateMessageTemplate();
@@ -1148,7 +1389,12 @@
 
     // ARCHIVIO LOCALE
     function getArchive() { try { return JSON.parse(localStorage.getItem(ARCHIVE_KEY) || '[]'); } catch { return []; } }
-    function setArchive(list) { localStorage.setItem(ARCHIVE_KEY, JSON.stringify(list)); renderArchive(); }
+    function setArchive(list) {
+      localStorage.setItem(ARCHIVE_KEY, JSON.stringify(list));
+      renderArchive();
+      populateSummaryYears();
+      renderSummaryView();
+    }
 
     function saveCurrentToArchive() {
       const list = getArchive();
@@ -1161,15 +1407,14 @@
         clientName: document.getElementById('docClientName').value || 'Cliente',
         clientInfo: document.getElementById('docClientInfo').value || '',
         notes: document.getElementById('docNotesInput').value || '',
-        discountValue: parseFloat(document.getElementById('docDiscountValue').value) || 0,
-        discountType: document.getElementById('docDiscountType').value || 'percent',
-        discountLabel: document.getElementById('docDiscountLabel').value || '',
+        discounts: JSON.parse(JSON.stringify(docDiscounts)),
+        expenses: JSON.parse(JSON.stringify(docExpenses)),
         items: JSON.parse(JSON.stringify(docItems)),
         total: latestDocTotal,
         status: currentDocMode === 'invoice' ? 'Emessa' : 'Bozza'
       };
       list.unshift(entry);
-      setArchive(list.slice(0, 30));
+      setArchive(list.slice(0, 100));
       showProfileToast('✓ Salvato in archivio locale');
     }
 
@@ -1208,6 +1453,102 @@
       });
     }
 
+    // RIEPILOGO ARCHIVIO (TAB 3)
+    function populateSummaryYears() {
+      const select = document.getElementById('sumFilterYear');
+      if (!select) return;
+      const prevVal = select.value;
+      const years = new Set();
+      getArchive().forEach(item => {
+        if (item.date && item.date.length >= 4) years.add(item.date.slice(0, 4));
+      });
+      const sorted = Array.from(years).sort((a, b) => b.localeCompare(a));
+      select.innerHTML = `<option value="all">Tutti gli anni</option>` + sorted.map(y => `<option value="${y}">${y}</option>`).join('');
+      if (sorted.includes(prevVal) || prevVal === 'all') select.value = prevVal;
+    }
+
+    function formatDisplayDate(iso) {
+      if (!iso) return '-';
+      const p = iso.split('-');
+      return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : iso;
+    }
+
+    function renderSummaryView() {
+      const list = getArchive();
+      const query = (document.getElementById('sumSearch').value || '').trim().toLowerCase();
+      const filterType = document.getElementById('sumFilterType').value;
+      const filterStatus = document.getElementById('sumFilterStatus').value;
+      const filterYear = document.getElementById('sumFilterYear').value;
+
+      const filtered = list.filter(item => {
+        if (filterType !== 'all' && item.mode !== filterType) return false;
+        if (filterStatus !== 'all' && item.status !== filterStatus) return false;
+        if (filterYear !== 'all' && !(item.date || '').startsWith(filterYear)) return false;
+        if (query) {
+          const hay = `${item.number || ''} ${item.clientName || ''}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      let totalBilled = 0, totalPaid = 0, totalPending = 0, totalExpenses = 0, totalProfitBase = 0;
+      const tbody = document.getElementById('summaryTableBody');
+      const emptyEl = document.getElementById('summaryEmptyState');
+      tbody.innerHTML = '';
+
+      if (filtered.length === 0) {
+        emptyEl.classList.remove('hidden');
+      } else {
+        emptyEl.classList.add('hidden');
+      }
+
+      filtered.forEach(item => {
+        const tot = parseFloat(item.total) || 0;
+        const exp = getExpensesTotal(item.expenses);
+        const profit = tot - exp;
+        const isPaid = item.status === 'Pagato';
+        const isIssued = item.status === 'Emessa';
+
+        if (isPaid || isIssued) totalBilled += tot;
+        if (isPaid) totalPaid += tot;
+        if (isIssued) totalPending += tot;
+        totalExpenses += exp;
+        totalProfitBase += tot;
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50/70 transition';
+        tr.innerHTML = `
+          <td class="px-4 py-3 font-bold text-slate-900">
+            <div>${escapeHtml(item.number)}</div>
+            <div class="text-[10px] font-medium text-slate-400">${item.mode === 'invoice' ? 'Fattura' : 'Preventivo'}</div>
+          </td>
+          <td class="px-4 py-3 font-medium text-slate-700">${escapeHtml(item.clientName)}</td>
+          <td class="px-4 py-3 text-slate-500">${formatDisplayDate(item.date)}</td>
+          <td class="px-4 py-3"><span class="px-2 py-0.5 rounded font-bold text-[10px] ${getStatusBadgeClass(item.status)}">${escapeHtml(item.status)}</span></td>
+          <td class="px-4 py-3 text-right font-bold text-slate-900">${formatCurrency(tot)}</td>
+          <td class="px-4 py-3 text-right font-semibold text-rose-600">- ${formatCurrency(exp)}</td>
+          <td class="px-4 py-3 text-right font-extrabold ${profit >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${formatCurrency(profit)}</td>
+          <td class="px-4 py-3 text-right whitespace-nowrap space-x-1">
+            <button type="button" onclick="loadArchiveItem('${item.id}')" class="px-2 py-1 rounded bg-white border border-slate-300 text-[10px] font-bold cursor-pointer hover:bg-slate-100">Apri</button>
+            ${item.mode === 'quote' && !isPaid ? `<button type="button" onclick="convertQuoteToInvoice('${item.id}')" class="px-2 py-1 rounded bg-blue-600 text-white text-[10px] font-bold cursor-pointer">→ Fattura</button>` : ''}
+            ${!isPaid ? `<button type="button" onclick="markArchivePaid('${item.id}')" class="px-2 py-1 rounded bg-emerald-600 text-white text-[10px] font-bold cursor-pointer">Pagato</button>` : ''}
+            <button type="button" onclick="deleteArchiveItem('${item.id}')" class="px-2 py-1 rounded bg-rose-100 text-rose-700 text-[10px] font-bold cursor-pointer">✕</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const netProfit = totalProfitBase - totalExpenses;
+      const marginPct = totalProfitBase > 0 ? Math.round((netProfit / totalProfitBase) * 100) : 0;
+
+      document.getElementById('sumTotalBilled').textContent = formatCurrency(totalBilled);
+      document.getElementById('sumPaid').textContent = formatCurrency(totalPaid);
+      document.getElementById('sumPending').textContent = formatCurrency(totalPending);
+      document.getElementById('sumExpenses').textContent = formatCurrency(totalExpenses);
+      document.getElementById('sumProfit').textContent = formatCurrency(netProfit);
+      document.getElementById('sumMarginLabel').textContent = `Margine: ${marginPct}%`;
+    }
+
     function loadArchiveItem(id) {
       const item = getArchive().find(x => x.id === id);
       if (!item) return;
@@ -1218,11 +1559,21 @@
       document.getElementById('docClientName').value = item.clientName;
       document.getElementById('docClientInfo').value = item.clientInfo || '';
       document.getElementById('docNotesInput').value = item.notes || '';
-      document.getElementById('docDiscountValue').value = item.discountValue || 0;
-      document.getElementById('docDiscountType').value = item.discountType || 'percent';
-      document.getElementById('docDiscountLabel').value = item.discountLabel || '';
+
+      if (Array.isArray(item.discounts)) {
+        docDiscounts = JSON.parse(JSON.stringify(item.discounts));
+      } else if (item.discountValue > 0) {
+        docDiscounts = [{ label: item.discountLabel || '', value: item.discountValue, type: item.discountType || 'percent' }];
+      } else {
+        docDiscounts = [];
+      }
+
+      docExpenses = Array.isArray(item.expenses) ? JSON.parse(JSON.stringify(item.expenses)) : [];
       docItems = Array.isArray(item.items) && item.items.length ? item.items : docItems;
+
       renderDocRowsEditor();
+      renderDiscountRowsEditor();
+      renderExpenseRowsEditor();
       updateDocPreview();
     }
 
@@ -1298,7 +1649,7 @@
         }).from(element).save();
       } finally {
         element.classList.remove('pdf-export-mode');
-        window.scrollTo(0, scrollY);
+        window.scrollTo(scrollY);
         btn.disabled = false;
         btn.textContent = original;
       }
