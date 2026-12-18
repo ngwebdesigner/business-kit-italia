@@ -1,0 +1,25 @@
+{
+  "name": "NG Tool - Preventivi, Fatture e Spese",
+  "short_name": "NG Tool",
+  "description": "Generatore di preventivi, fatture e riepilogo spese con memoria locale.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./Immagini/logoapp.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "./Immagini/logoapp.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}
