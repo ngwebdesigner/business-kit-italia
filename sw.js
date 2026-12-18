@@ -3,7 +3,7 @@ const STATIC_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './Immagini/logoapp.webp'
+  './Immagini/logoapp.jpeg'
 ];
 
 self.addEventListener('install', (event) => {
