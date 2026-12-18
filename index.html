@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  
+
   <!-- SEO Primaria -->
   <title>Business Kit Italia | Preventivi, Fatture PDF Gratis & Calcolatore P.IVA 2026</title>
   <meta name="description" content="Strumenti gratuiti senza registrazione per freelance e partite IVA in Italia: genera preventivi e fatture PDF istantanei e calcola il netto reale tra regime forfettario e ordinario 2026." />
@@ -13,7 +13,7 @@
   <link rel="canonical" href="https://tool.ngwebdesigner.com/" />
   <link rel="icon" type="image/jpeg" href="./Immagini/logotool.jpeg" />
 
-  <!-- Open Graph (Anteprima WhatsApp, Facebook, LinkedIn) -->
+  <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="it_IT" />
   <meta property="og:site_name" content="Business Kit Italia" />
@@ -28,7 +28,7 @@
   <meta name="twitter:description" content="Crea preventivi e fatture in PDF gratis e calcola il netto della Partita IVA 2026." />
   <meta name="twitter:image" content="https://tool.ngwebdesigner.com/Immagini/logotool.jpeg" />
 
-  <!-- Dati Strutturati Schema.org (WebApplication + FAQPage) -->
+  <!-- Schema.org -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -40,16 +40,8 @@
         "description": "Suite gratuita per freelance, artigiani e piccole imprese in Italia: generatore istantaneo di preventivi e fatture PDF e simulatore netto Partita IVA Forfettario e Ordinario.",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "All",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "EUR"
-        },
-        "creator": {
-          "@type": "Organization",
-          "name": "NG Web Designer",
-          "url": "https://ngwebdesigner.com"
-        }
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "creator": { "@type": "Organization", "name": "NG Web Designer", "url": "https://ngwebdesigner.com" }
       },
       {
         "@type": "FAQPage",
@@ -83,11 +75,13 @@
     ]
   }
   </script>
-  
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- html2pdf per esportare documenti in PDF reale -->
+  <!-- html2pdf -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <!-- QRCode leggero per EPC/SEPA -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
@@ -112,23 +106,27 @@
       transition: box-shadow 0.3s ease;
     }
 
+    /* Fix overflow input[type="date"] su Safari/iOS */
+    input[type="date"] {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      -webkit-appearance: none;
+      appearance: none;
+      display: block;
+    }
+
     @keyframes fadeSlideUp {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
-
     @keyframes rowAppear {
       from { opacity: 0; transform: translateY(6px) scale(0.99); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
-
-    .animate-section {
-      animation: fadeSlideUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .animate-row {
-      animation: rowAppear 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
+    .animate-section { animation: fadeSlideUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-row { animation: rowAppear 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
     .btn-interactive {
       transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, box-shadow 0.2s ease;
@@ -147,26 +145,19 @@
       background: #ffffff !important;
     }
 
-    details summary::-webkit-details-marker {
-      display: none;
-    }
+    details summary::-webkit-details-marker { display: none; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between">
 
-  <!-- ========================================== -->
-  <!-- HEADER & NAVIGAZIONE                       -->
-  <!-- ========================================== -->
+  <!-- HEADER -->
   <header class="bg-white/95 backdrop-blur-sm border-b border-slate-200 sticky top-0 z-50">
     <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-col md:flex-row items-center justify-between gap-3">
-      
-      <!-- Brand Logo + Switch Lingua -->
       <div class="flex items-center justify-between w-full md:w-auto gap-4">
         <div class="flex items-center gap-2.5 group">
-          <!-- Puoi sostituire questo div con <img src="logo.png" alt="Business Kit Italia" class="h-10 w-auto object-contain"> -->
           <a href="#" class="flex items-center group">
-          <img src="./Immagini/logotool1.jpeg" alt="Business Kit Italia by NG Web Designer" class="h-11 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]">
-        </a>
+            <img src="./Immagini/logotool1.jpeg" alt="Business Kit Italia by NG Web Designer" class="h-11 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]">
+          </a>
           <div>
             <span class="font-extrabold text-slate-900 text-lg tracking-tight block leading-none">
               BUSINESS KIT <span class="text-blue-600">ITALIA</span>
@@ -174,15 +165,13 @@
             <span class="text-[11px] text-slate-500 font-medium">by NG Web Designer</span>
           </div>
         </div>
-        
-        <!-- Selettore Lingua IT / EN -->
+
         <div class="flex items-center bg-slate-100 border border-slate-200 rounded-lg p-0.5 text-xs">
           <button onclick="setLanguage('it')" id="lang-it" class="px-2.5 py-1 rounded-md font-bold bg-white text-blue-600 shadow-sm cursor-pointer transition-all duration-200">IT</button>
           <button onclick="setLanguage('en')" id="lang-en" class="px-2.5 py-1 rounded-md font-bold text-slate-500 hover:text-slate-900 cursor-pointer transition-all duration-200">EN</button>
         </div>
       </div>
 
-      <!-- Tab Switcher Strumenti (1. Preventivi, 2. Fatture, 3. Simulatore) -->
       <nav aria-label="Strumenti principali" class="flex items-center gap-1.5 w-full md:w-auto bg-slate-100 p-1 rounded-xl">
         <button onclick="switchMainTab('quote')" id="tab-quote" class="flex-1 md:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 text-white shadow-sm transition-all duration-200 cursor-pointer" data-i18n="nav_quote">
           1. Preventivi PDF
@@ -194,25 +183,17 @@
           3. Simulatore P.IVA
         </button>
       </nav>
-
     </div>
   </header>
 
-  <!-- ========================================== -->
-  <!-- CONTENUTO PRINCIPALE                       -->
-  <!-- ========================================== -->
+  <!-- MAIN -->
   <main class="max-w-6xl mx-auto w-full px-4 py-8 flex-grow">
-
-    <!-- H1 SEO Unico della pagina -->
     <div class="sr-only">
       <h1>Business Kit Italia: Generatore Gratuito di Preventivi e Fatture PDF e Calcolatore Netto Partita IVA 2026</h1>
     </div>
 
-    <!-- =================================================== -->
-    <!-- STRUMENTI 1 & 2: GENERATORE PREVENTIVI E FATTURE    -->
-    <!-- =================================================== -->
+    <!-- STRUMENTI 1 & 2 -->
     <section id="section-doc" class="space-y-6 animate-section">
-      
       <div class="max-w-2xl">
         <span id="docBadge" class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold mb-2">
           100% GRATUITO • ZERO REGISTRAZIONE
@@ -226,25 +207,22 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        
-        <!-- Colonna Sinistra: Editor Documento -->
-        <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-200 card-shadow space-y-4">
-          
-          <!-- Numero & Data -->
-          <div class="grid grid-cols-2 gap-3">
-            <div>
+        <!-- Editor -->
+        <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-200 card-shadow space-y-4 min-w-0">
+          <div class="grid grid-cols-2 gap-3 min-w-0">
+            <div class="min-w-0">
               <label id="lblDocNum" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">N° Preventivo</label>
-              <input type="text" id="docNumber" value="PREV-2026/01" oninput="updateDocPreview()"
-                class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs font-semibold focus:outline-none focus:border-blue-600 transition" />
+              <input type="text" id="docNumber" value="PREV-2026/01" oninput="updateDocPreview(); updateMessageTemplate();"
+                class="w-full min-w-0 bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs font-semibold focus:outline-none focus:border-blue-600 transition" />
             </div>
-            <div>
+            <div class="min-w-0">
               <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1" data-i18n="q_date">Data</label>
-              <input type="date" id="docDate" oninput="updateDocPreview()"
-                class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs font-semibold focus:outline-none focus:border-blue-600 transition" />
+              <input type="date" id="docDate" oninput="updateDocPreview(); updateMessageTemplate();"
+                class="w-full max-w-full min-w-0 bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs font-semibold focus:outline-none focus:border-blue-600 transition" />
             </div>
           </div>
 
-          <!-- Caricamento Logo -->
+          <!-- Logo -->
           <div class="pt-2 border-t border-slate-100 space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-xs font-extrabold text-blue-600 uppercase" data-i18n="q_logo_sec">Logo Aziendale (Opzionale)</span>
@@ -258,18 +236,13 @@
             </label>
           </div>
 
-          <!-- Dati Emittente + Backup Profilo -->
+          <!-- Fornitore -->
           <div class="pt-2 border-t border-slate-100 space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs font-extrabold text-blue-600 uppercase" data-i18n="q_sender_sec">I Tuoi Dati (Fornitore)</span>
-              
               <div class="flex items-center gap-1.5">
-                <button type="button" onclick="exportProfile()" title="Scarica file profilo (.json) con dati e logo"
-                  class="btn-interactive px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold cursor-pointer flex items-center gap-1" data-i18n="q_export_profile">
-                  ⬇ Esporta
-                </button>
-                <label title="Carica file profilo (.json) salvato in precedenza"
-                  class="btn-interactive px-2 py-1 rounded-md bg-blue-50 hover:bg-blue-100 text-blue-700 text-[10px] font-bold cursor-pointer flex items-center gap-1">
+                <button type="button" onclick="exportProfile()" class="btn-interactive px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold cursor-pointer" data-i18n="q_export_profile">⬇ Esporta</button>
+                <label class="btn-interactive px-2 py-1 rounded-md bg-blue-50 hover:bg-blue-100 text-blue-700 text-[10px] font-bold cursor-pointer">
                   <span data-i18n="q_import_profile">⬆ Carica</span>
                   <input type="file" id="importProfileInput" accept=".json,application/json" onchange="importProfile(event)" class="hidden" />
                 </label>
@@ -278,50 +251,55 @@
 
             <p id="profileToast" class="hidden animate-row text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-md"></p>
 
-            <input type="text" id="docSenderName" placeholder="Nome Azienda o Nome e Cognome" oninput="saveSenderData(); updateDocPreview()"
+            <input type="text" id="docSenderName" placeholder="Nome Azienda o Nome e Cognome" oninput="saveSenderData(); updateDocPreview(); updateMessageTemplate();"
               class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs font-semibold focus:outline-none focus:border-blue-600 transition" />
-            <textarea id="docSenderInfo" rows="3" placeholder="Via Roma 10, 00100 Roma (RM)&#10;P.IVA 00000000000 • C.F. XXXXXX&#10;Tel: 351 0000000 • IBAN: IT00..." oninput="saveSenderData(); updateDocPreview()"
+            <textarea id="docSenderInfo" rows="3" placeholder="Via Roma 10, 00100 Roma (RM)&#10;P.IVA 00000000000 • C.F. XXXXXX&#10;Tel: 351 0000000" oninput="saveSenderData(); updateDocPreview();"
               class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs leading-relaxed resize-y focus:outline-none focus:border-blue-600 transition"></textarea>
           </div>
 
-          <!-- Dati Cliente -->
+          <!-- Cliente -->
           <div class="pt-2 border-t border-slate-100 space-y-2">
             <span class="text-xs font-extrabold text-blue-600 uppercase block" data-i18n="q_client_sec">Dati Cliente (Destinatario)</span>
-            <input type="text" id="docClientName" placeholder="Nome Cliente o Ragione Sociale" oninput="updateDocPreview()"
+            <input type="text" id="docClientName" placeholder="Nome Cliente o Ragione Sociale" oninput="updateDocPreview(); updateMessageTemplate();"
               class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs font-semibold focus:outline-none focus:border-blue-600 transition" />
             <textarea id="docClientInfo" rows="3" placeholder="Indirizzo completo cliente&#10;P.IVA / Codice Fiscale / Codice SDI&#10;Email / PEC / Telefono" oninput="updateDocPreview()"
               class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs leading-relaxed resize-y focus:outline-none focus:border-blue-600 transition"></textarea>
           </div>
 
-          <!-- Voci / Prodotti / Servizi -->
+          <!-- Voci -->
           <div class="pt-2 border-t border-slate-100 space-y-2">
             <div class="flex justify-between items-center">
               <span class="text-xs font-extrabold text-blue-600 uppercase" data-i18n="q_items_sec">Voci del Documento</span>
-              <button type="button" onclick="addDocRow()" class="text-xs font-bold text-blue-600 hover:underline cursor-pointer transition" data-i18n="q_add_row">
-                + Aggiungi riga
-              </button>
+              <button type="button" onclick="addDocRow()" class="text-xs font-bold text-blue-600 hover:underline cursor-pointer transition" data-i18n="q_add_row">+ Aggiungi riga</button>
             </div>
-            <div id="docRowsEditor" class="space-y-2">
-              <!-- Righe generate via JS -->
+            <div id="docRowsEditor" class="space-y-2"></div>
+          </div>
+
+          <!-- Sconto Globale -->
+          <div class="pt-2 border-t border-slate-100 space-y-2">
+            <span class="text-xs font-extrabold text-blue-600 uppercase block">Sconto sul Totale (Opzionale)</span>
+            <div class="grid grid-cols-12 gap-2">
+              <input type="number" id="docDiscountValue" value="0" min="0" step="1" oninput="updateDocPreview()"
+                placeholder="Es. 10"
+                class="col-span-5 bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs font-semibold focus:outline-none focus:border-blue-600 transition" />
+              <select id="docDiscountType" onchange="updateDocPreview()"
+                class="col-span-3 bg-slate-50 border border-slate-300 rounded-lg px-2 py-2 text-xs font-bold focus:outline-none focus:border-blue-600 transition">
+                <option value="percent" selected>%</option>
+                <option value="fixed">€</option>
+              </select>
+              <input type="text" id="docDiscountLabel" placeholder="Motivo (es. Promo)" oninput="updateDocPreview()"
+                class="col-span-4 bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-2 text-xs focus:outline-none focus:border-blue-600 transition" />
             </div>
           </div>
 
-          <!-- Impostazioni Fiscali Documento (Forfettario vs Ordinario IVA / Ritenuta / Bollo) -->
+          <!-- Regime & QR -->
           <div class="pt-2 border-t border-slate-100 space-y-2.5">
             <span class="text-xs font-extrabold text-blue-600 uppercase block" data-i18n="doc_tax_settings">Regime Fiscale & Imposte</span>
-            
             <div class="grid grid-cols-2 gap-2">
-              <button type="button" id="btnDocRegimeForf" onclick="setDocRegime('forfettario')"
-                class="py-1.5 px-2 rounded-lg text-xs font-bold border border-blue-600 bg-blue-50 text-blue-700 cursor-pointer transition" data-i18n="regime_forf">
-                Regime Forfettario
-              </button>
-              <button type="button" id="btnDocRegimeOrd" onclick="setDocRegime('ordinario')"
-                class="py-1.5 px-2 rounded-lg text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 cursor-pointer transition" data-i18n="regime_ord">
-                Ordinario (con IVA)
-              </button>
+              <button type="button" id="btnDocRegimeForf" onclick="setDocRegime('forfettario')" class="py-1.5 px-2 rounded-lg text-xs font-bold border border-blue-600 bg-blue-50 text-blue-700 cursor-pointer transition" data-i18n="regime_forf">Regime Forfettario</button>
+              <button type="button" id="btnDocRegimeOrd" onclick="setDocRegime('ordinario')" class="py-1.5 px-2 rounded-lg text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 cursor-pointer transition" data-i18n="regime_ord">Ordinario (con IVA)</button>
             </div>
 
-            <!-- Opzioni Forfettario -->
             <div id="docForfOptions" class="space-y-2 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
               <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
                 <input type="checkbox" id="docForfNoteChk" checked onchange="saveSenderData(); updateDocPreview()" class="accent-blue-600" />
@@ -333,7 +311,6 @@
               </label>
             </div>
 
-            <!-- Opzioni Ordinario (IVA, Cassa 4%, Ritenuta 20%) -->
             <div id="docOrdOptions" class="hidden space-y-2 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
               <div class="flex items-center justify-between gap-2">
                 <label class="text-xs font-semibold text-slate-700" data-i18n="doc_iva_label">Aliquota IVA:</label>
@@ -355,31 +332,75 @@
               </label>
             </div>
 
-            <!-- Note / Pagamento -->
+            <!-- Blocco QR SEPA + Campo IBAN dedicato -->
+            <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 space-y-2">
+              <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer font-semibold">
+                <input type="checkbox" id="docQrChk" onchange="toggleQrIbanPanel(); saveSenderData(); updateDocPreview();" class="accent-blue-600" />
+                <span>Includi QR Code Bonifico SEPA nel PDF</span>
+              </label>
+
+              <div id="qrIbanPanel" class="hidden animate-row space-y-1.5 pt-1">
+                <label class="block text-[11px] font-bold text-slate-700">
+                  IBAN Beneficiario
+                  <input type="text" id="docIbanInput" placeholder="IT60 X054 2811 1010 0000 0123 456"
+                    oninput="saveSenderData(); updateDocPreview();"
+                    class="mt-1 w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-mono uppercase focus:outline-none focus:border-blue-600 transition" />
+                </label>
+                <p id="qrWarningText" class="text-[10px] leading-snug text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-2 py-1.5">
+                  ⚠ Controlla con attenzione che l'IBAN sia corretto prima di inviare la fattura: un errore nel QR può far partire il bonifico verso un conto sbagliato.
+                </p>
+              </div>
+            </div>
+
             <textarea id="docNotesInput" rows="2" oninput="saveSenderData(); updateDocPreview()"
               class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs resize-y focus:outline-none focus:border-blue-600 transition">Validità 30 giorni. Pagamento: Bonifico Bancario.</textarea>
           </div>
 
-          <button id="btnDownloadPdf" onclick="downloadDocPDF()" class="btn-interactive w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm rounded-xl shadow-md cursor-pointer flex items-center justify-center gap-2">
-            ⬇ SCARICA PREVENTIVO IN PDF
-          </button>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button type="button" onclick="saveCurrentToArchive()" class="btn-interactive py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs rounded-xl cursor-pointer">
+              💾 Salva in Archivio
+            </button>
+            <button id="btnDownloadPdf" onclick="downloadDocPDF()" class="btn-interactive py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs rounded-xl shadow-md cursor-pointer">
+              ⬇ SCARICA PREVENTIVO IN PDF
+            </button>
+          </div>
 
+          <!-- Archivio Locale -->
+          <div class="pt-3 border-t border-slate-100 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-slate-800 uppercase">Archivio Locale (Bozze & Stati)</span>
+              <span id="archiveCount" class="text-[11px] font-bold text-slate-400">0</span>
+            </div>
+            <ul id="archiveList" class="space-y-1.5 max-h-52 overflow-y-auto pr-1"></ul>
+          </div>
+
+          <!-- Messaggio Email / WhatsApp -->
+          <div class="pt-3 border-t border-slate-100 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-slate-800 uppercase">Email / WhatsApp</span>
+              <select id="msgTone" onchange="updateMessageTemplate()" class="bg-slate-50 border border-slate-300 rounded-lg px-2 py-1 text-[11px] font-bold">
+                <option value="formal">Formale</option>
+                <option value="friendly">Amichevole</option>
+                <option value="reminder">Sollecito gentile</option>
+              </select>
+            </div>
+            <textarea id="msgTemplate" rows="3" readonly class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-700"></textarea>
+            <button type="button" onclick="copyMessageTemplate()" id="btnCopyMsg" class="btn-interactive w-full py-2 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-lg cursor-pointer">
+              📋 Copia messaggio
+            </button>
+          </div>
         </div>
 
-        <!-- Colonna Destra: Anteprima Foglio A4 + CTA -->
-        <div class="lg:col-span-7 space-y-5">
-          
-          <!-- Documento PDF Renderizzato -->
+        <!-- Anteprima A4 -->
+        <div class="lg:col-span-7 space-y-5 min-w-0">
           <div id="docPaper" class="a4-preview p-6 sm:p-10 rounded-xl border border-slate-200 text-slate-800">
-            
-            <!-- Intestazione Documento -->
             <div class="flex justify-between items-start gap-4 border-b-2 border-blue-600 pb-5">
               <div class="flex items-start gap-3.5">
                 <img id="prevLogoImg" src="" alt="Logo Aziendale" class="hidden animate-row max-h-16 max-w-[130px] object-contain rounded" />
                 <div>
                   <h3 id="prevDocTitle" class="text-2xl font-extrabold text-slate-900 uppercase tracking-tight leading-none">PREVENTIVO</h3>
                   <p id="prevNumber" class="text-xs font-bold text-blue-600 mt-1.5">PREV-2026/01</p>
-                  <p id="prevDate" class="text-xs text-slate-500 mt-0.5">15/12/2026</p>
+                  <p id="prevDate" class="text-xs text-slate-500 mt-0.5">18/12/2026</p>
                 </div>
               </div>
               <div class="text-right max-w-[260px]">
@@ -388,14 +409,12 @@
               </div>
             </div>
 
-            <!-- Destinatario -->
             <div class="mt-6 bg-slate-50 p-4 rounded-lg border border-slate-100">
               <span class="text-[10px] font-bold uppercase text-slate-400 block" data-i18n="doc_to">SPETTABILE CLIENTE:</span>
               <p id="prevClientName" class="font-bold text-sm text-slate-900 mt-0.5">Nome Cliente</p>
               <p id="prevClientInfo" class="text-xs text-slate-600 mt-1 whitespace-pre-line leading-relaxed"></p>
             </div>
 
-            <!-- Tabella Voci -->
             <div class="mt-6">
               <table class="w-full text-left border-collapse">
                 <thead>
@@ -406,18 +425,22 @@
                     <th class="py-2 font-bold text-right w-24" data-i18n="doc_col_tot">Totale</th>
                   </tr>
                 </thead>
-                <tbody id="prevItemsBody" class="divide-y divide-slate-200 text-xs">
-                  <!-- Popolato via JS -->
-                </tbody>
+                <tbody id="prevItemsBody" class="divide-y divide-slate-200 text-xs"></tbody>
               </table>
             </div>
 
-            <!-- Riepilogo Totali Dinamico -->
-            <div class="mt-6 flex justify-end">
-              <div class="w-64 space-y-1.5">
-                <div id="prevBreakdownRows" class="text-xs space-y-1 text-slate-600 px-1">
-                  <!-- Voci extra (Imponibile, Bollo, Cassa, IVA, Ritenuta) -->
+            <div class="mt-6 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
+              <div id="prevQrBox" class="hidden items-center gap-3 bg-slate-50 border border-slate-200 p-3 rounded-xl">
+                <div id="qrCodeContainer" class="bg-white p-1.5 rounded border border-slate-200"></div>
+                <div class="text-[10px] text-slate-600 leading-tight max-w-[175px]">
+                  <span class="font-bold text-slate-900 block mb-0.5">QR Bonifico SEPA</span>
+                  <span id="prevQrIbanLabel" class="font-mono text-[9px] text-slate-500 block break-all mb-0.5"></span>
+                  Inquadra con l'app bancaria e verifica sempre l'IBAN.
                 </div>
+              </div>
+
+              <div class="w-full sm:w-64 ml-auto space-y-1.5">
+                <div id="prevBreakdownRows" class="text-xs space-y-1 text-slate-600 px-1"></div>
                 <div class="bg-blue-50 border border-blue-100 p-4 rounded-xl text-right transition-all duration-200">
                   <span id="prevTotalLabel" class="text-[11px] font-bold uppercase text-blue-700 block">TOTALE PREVENTIVO</span>
                   <span id="prevGrandTotal" class="text-2xl font-extrabold text-slate-900">0,00 €</span>
@@ -425,7 +448,6 @@
               </div>
             </div>
 
-            <!-- Note Legali & Footer Documento -->
             <div class="mt-8 pt-4 border-t border-slate-200 text-[11px] text-slate-500 space-y-1.5">
               <p id="prevForfettarioText" class="italic">
                 Operazione effettuata ai sensi dell'art. 1, commi da 54 a 89, della Legge n. 190/2014 – Regime Forfettario (non soggetta a IVA né a ritenuta d'acconto).
@@ -434,63 +456,43 @@
             </div>
           </div>
 
-          <!-- LEAD GENERATION CARD -->
-          <div class="bg-slate-900 text-white p-5 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-transform duration-300 hover:-translate-y-0.5">
+          <div class="bg-slate-900 text-white p-5 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
               <h3 class="text-sm font-extrabold text-white" data-i18n="q_cta_title">Vuoi un sito web professionale per presentare i tuoi servizi?</h3>
-              <p class="text-xs text-slate-400 mt-0.5" data-i18n="q_cta_desc">
-                Un preventivo o una fattura curata fanno la differenza, ma un sito web moderno ti porta clienti ogni giorno.
-              </p>
+              <p class="text-xs text-slate-400 mt-0.5" data-i18n="q_cta_desc">Un preventivo o una fattura curata fanno la differenza, ma un sito web moderno ti porta clienti ogni giorno.</p>
             </div>
             <a href="https://ngwebdesigner.com" target="_blank" rel="noopener noreferrer" class="btn-interactive flex-shrink-0 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-lg" data-i18n="q_cta_btn">
               Contatta NG Web Designer
             </a>
           </div>
-
         </div>
       </div>
     </section>
 
-    <!-- =================================================== -->
-    <!-- STRUMENTO 3: SIMULATORE P.IVA (FORFETTARIO & ORD.)  -->
-    <!-- =================================================== -->
+    <!-- STRUMENTO 3: SIMULATORE + CALCOLATORE TARIFFA ORARIA -->
     <section id="section-tax" class="hidden space-y-8 animate-section">
-      
       <div class="max-w-3xl">
-        <span class="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold mb-2" data-i18n="tax_badge">
-          AGGIORNATO NORMATIVA ITALIA 2026
-        </span>
-        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight" data-i18n="tax_title">
-          Simulatore Netto Partita IVA (Forfettario & Ordinario)
-        </h2>
-        <p class="text-sm sm:text-base text-slate-600 mt-2" data-i18n="tax_subtitle">
-          Confronta quanto ti resta davvero in tasca tra tasse, contributi INPS, tutte le classi ATECO e i costi deducibili.
-        </p>
+        <span class="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold mb-2" data-i18n="tax_badge">AGGIORNATO NORMATIVA ITALIA 2026</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight" data-i18n="tax_title">Simulatore Netto Partita IVA (Forfettario & Ordinario)</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-2" data-i18n="tax_subtitle">Confronta quanto ti resta davvero in tasca tra tasse, contributi INPS, tutte le classi ATECO e i costi deducibili.</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        
-        <!-- Colonna Sinistra: Parametri di Calcolo -->
         <div class="lg:col-span-6 bg-white p-6 rounded-2xl border border-slate-200 card-shadow space-y-5">
-          
-          <!-- Switch Regime Fiscale Simulatore -->
           <div>
             <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5" data-i18n="sim_regime_label">Regime Fiscale da Simulare</label>
             <div class="grid grid-cols-2 gap-3">
-              <button type="button" id="simBtnForf" onclick="setSimRegime('forfettario')"
-                class="p-3 rounded-xl border-2 border-blue-600 bg-blue-50/70 text-left cursor-pointer transition-all">
+              <button type="button" id="simBtnForf" onclick="setSimRegime('forfettario')" class="p-3 rounded-xl border-2 border-blue-600 bg-blue-50/70 text-left cursor-pointer transition-all">
                 <span class="block text-sm font-extrabold text-slate-900" data-i18n="sim_forf_title">Regime Forfettario</span>
                 <span class="text-[11px] text-slate-500" data-i18n="sim_forf_sub">Flat tax 5% o 15% • Fino a 85.000 €</span>
               </button>
-              <button type="button" id="simBtnOrd" onclick="setSimRegime('ordinario')"
-                class="p-3 rounded-xl border border-slate-200 hover:border-slate-300 bg-white text-left cursor-pointer transition-all">
+              <button type="button" id="simBtnOrd" onclick="setSimRegime('ordinario')" class="p-3 rounded-xl border border-slate-200 hover:border-slate-300 bg-white text-left cursor-pointer transition-all">
                 <span class="block text-sm font-extrabold text-slate-900" data-i18n="sim_ord_title">Regime Ordinario</span>
                 <span class="text-[11px] text-slate-500" data-i18n="sim_ord_sub">IRPEF a scaglioni • Scarico costi reali</span>
               </button>
             </div>
           </div>
 
-          <!-- Fatturato Annuo Previsto -->
           <div>
             <div class="flex justify-between items-center mb-1.5">
               <label class="text-xs font-bold uppercase text-slate-700" data-i18n="tax_label_rev">Fatturato Annuo Previsto (€)</label>
@@ -506,7 +508,6 @@
               class="w-full mt-2 accent-blue-600 cursor-pointer" />
           </div>
 
-          <!-- OPZIONI SPECIFICHE FORFETTARIO: Tutte le classi ATECO + Aliquota 5%/15% -->
           <div id="simForfFields" class="space-y-5">
             <div>
               <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5" data-i18n="tax_label_ateco">Classe Attività / Coefficiente Redditività ATECO</label>
@@ -543,19 +544,15 @@
             </div>
           </div>
 
-          <!-- OPZIONI SPECIFICHE ORDINARIO: Costi Deducibili Reali -->
           <div id="simOrdFields" class="hidden space-y-3 bg-blue-50/50 border border-blue-100 p-4 rounded-xl">
             <div>
               <label class="block text-xs font-bold uppercase text-slate-700 mb-1" data-i18n="sim_costs_label">Costi Aziendali Deducibili Annui (€)</label>
               <input type="number" id="simDeductibleCosts" value="5000" min="0" step="500" oninput="calculateTaxSim()"
                 class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-base font-extrabold text-slate-900 focus:outline-none focus:border-blue-600 transition" />
-              <p class="text-[11px] text-slate-500 mt-1" data-i18n="sim_costs_hint">
-                Inserisci spese deducibili annue (attrezzature, software, affitto, commercialista, auto, fornitori, ecc.).
-              </p>
+              <p class="text-[11px] text-slate-500 mt-1" data-i18n="sim_costs_hint">Inserisci spese deducibili annue (attrezzature, software, affitto, commercialista, auto, fornitori, ecc.).</p>
             </div>
           </div>
 
-          <!-- Cassa Previdenziale INPS (Comune a entrambi i regimi) -->
           <div>
             <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5" data-i18n="tax_label_inps">Gestione Previdenziale (INPS)</label>
             <select id="taxInpsType" onchange="toggleInpsReduction(); calculateTaxSim();" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-3 text-sm font-semibold text-slate-800 focus:outline-none focus:border-blue-600 transition">
@@ -566,35 +563,49 @@
 
             <div id="inpsReductionBox" class="hidden animate-row mt-2.5 flex items-center gap-2 bg-amber-50 border border-amber-200 p-2.5 rounded-lg">
               <input type="checkbox" id="inpsReduction35" onchange="calculateTaxSim()" class="w-4 h-4 accent-blue-600 cursor-pointer" />
-              <label for="inpsReduction35" class="text-xs text-amber-900 font-medium cursor-pointer" data-i18n="inps_red_label">
-                Applica riduzione contributiva INPS del 35% (solo per regime forfettario)
-              </label>
+              <label for="inpsReduction35" class="text-xs text-amber-900 font-medium cursor-pointer" data-i18n="inps_red_label">Applica riduzione contributiva INPS del 35% (solo per regime forfettario)</label>
             </div>
           </div>
 
+          <!-- Calcolatore Tariffa Oraria (Inverso) -->
+          <div class="pt-4 border-t border-slate-200 space-y-3">
+            <h3 class="text-sm font-extrabold text-slate-900">Calcolatore Tariffa Oraria / Prezzo Giusto</h3>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="text-[11px] font-bold text-slate-600">
+                Netto/mese (€)
+                <input type="number" id="targetNetMonth" value="2000" min="0" step="100" oninput="calculateHourlyRate()" class="mt-1 w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-900" />
+              </label>
+              <label class="text-[11px] font-bold text-slate-600">
+                Ore/sett
+                <input type="number" id="billableHoursWeek" value="25" min="1" max="80" oninput="calculateHourlyRate()" class="mt-1 w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-900" />
+              </label>
+              <label class="text-[11px] font-bold text-slate-600">
+                Ferie (sett/anno)
+                <input type="number" id="vacationWeeks" value="4" min="0" max="26" oninput="calculateHourlyRate()" class="mt-1 w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-900" />
+              </label>
+            </div>
+            <div id="hourlyResultBox" class="bg-blue-50 border border-blue-100 rounded-xl p-3 text-xs text-slate-800 space-y-0.5"></div>
+          </div>
         </div>
 
-        <!-- Colonna Destra: Risultati Dettagliati + CTA -->
         <div class="lg:col-span-6 space-y-5">
-          
           <div class="bg-slate-900 text-white p-6 rounded-2xl shadow-xl transition-all duration-300">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
               <div>
                 <span class="text-xs uppercase tracking-wider text-blue-400 font-bold" data-i18n="res_net_month">NETTO REALE IN TASCA (AL MESE)</span>
-                <p id="resNetMonthly" class="text-4xl sm:text-5xl font-extrabold text-emerald-400 mt-1 transition-all duration-200">1.912 €</p>
+                <p id="resNetMonthly" class="text-4xl sm:text-5xl font-extrabold text-emerald-400 mt-1">1.912 €</p>
               </div>
               <div class="sm:text-right">
                 <span class="text-xs uppercase tracking-wider text-slate-400 block" data-i18n="res_net_year">NETTO ANNUO</span>
-                <p id="resNetYearly" class="text-2xl font-bold text-white mt-0.5 transition-all duration-200">22.945 €</p>
+                <p id="resNetYearly" class="text-2xl font-bold text-white mt-0.5">22.945 €</p>
               </div>
             </div>
 
-            <!-- Barra Visiva Ripartizione -->
             <div class="mt-5">
               <div class="flex justify-between text-[11px] font-bold mb-1.5">
-                <span class="text-emerald-400 transition-all" id="pctNetLabel">Netto: 76%</span>
-                <span class="text-amber-400 transition-all" id="pctInpsLabel">INPS: 20%</span>
-                <span class="text-rose-400 transition-all" id="pctTaxLabel">Tasse: 4%</span>
+                <span class="text-emerald-400" id="pctNetLabel">Netto: 76%</span>
+                <span class="text-amber-400" id="pctInpsLabel">INPS: 20%</span>
+                <span class="text-rose-400" id="pctTaxLabel">Tasse: 4%</span>
               </div>
               <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden flex">
                 <div id="barNet" class="bg-emerald-400 h-full transition-all duration-500 ease-out" style="width: 76%"></div>
@@ -603,7 +614,6 @@
               </div>
             </div>
 
-            <!-- Dettaglio Voci -->
             <div class="mt-5 space-y-2.5 text-sm">
               <div id="rowSimCosts" class="hidden flex justify-between text-slate-300">
                 <span data-i18n="res_costs">Costi deducibili sottratti:</span>
@@ -623,316 +633,166 @@
               </div>
             </div>
 
-            <p class="text-[11px] text-slate-400 mt-5 pt-3 border-t border-slate-800" data-i18n="tax_disclaimer">
-              * Simulazione indicativa a scopo informativo (esclusa IVA che è neutra per l'impresa). Verifica sempre i dati esatti con il tuo commercialista.
-            </p>
+            <p class="text-[11px] text-slate-400 mt-5 pt-3 border-t border-slate-800" data-i18n="tax_disclaimer">* Simulazione indicativa a scopo informativo (esclusa IVA che è neutra per l'impresa). Verifica sempre i dati esatti con il tuo commercialista.</p>
           </div>
 
-          <!-- LEAD GENERATION CARD -->
-          <div class="bg-gradient-to-br from-blue-600 to-indigo-700 text-white p-6 rounded-2xl shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-transform duration-300 hover:-translate-y-0.5">
+          <div class="bg-gradient-to-br from-blue-600 to-indigo-700 text-white p-6 rounded-2xl shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div class="space-y-1">
               <span class="text-[10px] uppercase tracking-widest bg-white/20 px-2 py-0.5 rounded font-bold" data-i18n="cta_badge">PER CHI AVVIA UN'ATTIVITÀ</span>
               <h3 class="text-lg font-extrabold leading-snug" data-i18n="cta_title">Hai aperto Partita IVA ma non hai ancora un sito web?</h3>
-              <p class="text-xs text-blue-100 leading-relaxed" data-i18n="cta_desc">
-                Realizzo siti web veloci, moderni e su misura per freelance, negozi e artigiani per farti trovare subito dai clienti su Google.
-              </p>
+              <p class="text-xs text-blue-100 leading-relaxed" data-i18n="cta_desc">Realizzo siti web veloci, moderni e su misura per freelance, negozi e artigiani per farti trovare subito dai clienti su Google.</p>
             </div>
-            <a href="https://ngwebdesigner.com" target="_blank" rel="noopener noreferrer" class="btn-interactive flex-shrink-0 px-4 py-2.5 bg-white text-blue-700 hover:bg-blue-50 font-extrabold text-xs rounded-xl shadow" data-i18n="cta_btn">
-              Scopri i pacchetti →
-            </a>
+            <a href="https://ngwebdesigner.com" target="_blank" rel="noopener noreferrer" class="btn-interactive flex-shrink-0 px-4 py-2.5 bg-white text-blue-700 hover:bg-blue-50 font-extrabold text-xs rounded-xl shadow" data-i18n="cta_btn">Scopri i pacchetti →</a>
           </div>
-
         </div>
       </div>
     </section>
 
-    <!-- =================================================== -->
-    <!-- SEZIONE SEO & DOMANDE FREQUENTI (COMPATTA)          -->
-    <!-- =================================================== -->
+    <!-- FAQ -->
     <section aria-labelledby="faq-heading" class="mt-14 pt-10 border-t border-slate-200/80 max-w-4xl mx-auto">
       <div class="text-center mb-6">
-        <h2 id="faq-heading" class="text-lg sm:text-xl font-extrabold text-slate-900" data-i18n="faq_heading">
-          Domande Frequenti su Preventivi, Fatture e Partita IVA
-        </h2>
-        <p class="text-xs text-slate-500 mt-1" data-i18n="faq_subheading">
-          Informazioni utili per gestire al meglio preventivi, fatturazione e tassazione in Italia.
-        </p>
+        <h2 id="faq-heading" class="text-lg sm:text-xl font-extrabold text-slate-900" data-i18n="faq_heading">Domande Frequenti su Preventivi, Fatture e Partita IVA</h2>
+        <p class="text-xs text-slate-500 mt-1" data-i18n="faq_subheading">Informazioni utili per gestire al meglio preventivi, fatturazione e tassazione in Italia.</p>
       </div>
-
       <div class="space-y-2.5">
         <details class="group bg-white border border-slate-200 rounded-xl p-4 card-shadow">
           <summary class="flex items-center justify-between font-bold text-xs sm:text-sm text-slate-800 cursor-pointer list-none">
             <span data-i18n="faq_q1">Come si calcola il netto della Partita IVA nel Regime Forfettario 2026?</span>
             <span class="text-blue-600 font-extrabold transition-transform duration-200 group-open:rotate-45">+</span>
           </summary>
-          <p class="text-xs text-slate-600 mt-2.5 leading-relaxed" data-i18n="faq_a1">
-            Nel Regime Forfettario il reddito imponibile si ottiene moltiplicando il fatturato incassato per il coefficiente di redditività legato al proprio codice ATECO (es. 78% per professionisti, 67% per artigiani, 40% per commercio e ristorazione). Dal reddito imponibile si deducono i contributi INPS versati e si applica l'imposta sostitutiva al 5% per i primi 5 anni di nuova attività o al 15% dal 6° anno.
-          </p>
+          <p class="text-xs text-slate-600 mt-2.5 leading-relaxed" data-i18n="faq_a1">Nel Regime Forfettario il reddito imponibile si ottiene moltiplicando il fatturato incassato per il coefficiente di redditività legato al proprio codice ATECO (es. 78% per professionisti, 67% per artigiani, 40% per commercio e ristorazione). Dal reddito imponibile si deducono i contributi INPS versati e si applica l'imposta sostitutiva al 5% per i primi 5 anni di nuova attività o al 15% dal 6° anno.</p>
         </details>
-
         <details class="group bg-white border border-slate-200 rounded-xl p-4 card-shadow">
           <summary class="flex items-center justify-between font-bold text-xs sm:text-sm text-slate-800 cursor-pointer list-none">
             <span data-i18n="faq_q2">Quando è obbligatoria la marca da bollo da 2,00 € in fattura?</span>
             <span class="text-blue-600 font-extrabold transition-transform duration-200 group-open:rotate-45">+</span>
           </summary>
-          <p class="text-xs text-slate-600 mt-2.5 leading-relaxed" data-i18n="faq_a2">
-            Sulle fatture emesse senza IVA (come nel Regime Forfettario) va applicata l'imposta di bollo da 2,00 € ogni volta che l'importo del documento supera i 77,47 €. Sui preventivi non va invece mai applicata la marca da bollo.
-          </p>
+          <p class="text-xs text-slate-600 mt-2.5 leading-relaxed" data-i18n="faq_a2">Sulle fatture emesse senza IVA (come nel Regime Forfettario) va applicata l'imposta di bollo da 2,00 € ogni volta che l'importo del documento supera i 77,47 €. Sui preventivi non va invece mai applicata la marca da bollo.</p>
         </details>
-
         <details class="group bg-white border border-slate-200 rounded-xl p-4 card-shadow">
           <summary class="flex items-center justify-between font-bold text-xs sm:text-sm text-slate-800 cursor-pointer list-none">
             <span data-i18n="faq_q3">I miei dati aziendali, il logo e i preventivi sono al sicuro?</span>
             <span class="text-blue-600 font-extrabold transition-transform duration-200 group-open:rotate-45">+</span>
           </summary>
-          <p class="text-xs text-slate-600 mt-2.5 leading-relaxed" data-i18n="faq_a3">
-            Assolutamente sì. Nessun dato viene inviato a server esterni: tutto viene elaborato localmente sul tuo telefono o computer. Puoi salvare automaticamente la tua intestazione e il tuo logo nel browser ed esportare un file di backup .json da ricaricare su qualsiasi altro dispositivo.
-          </p>
+          <p class="text-xs text-slate-600 mt-2.5 leading-relaxed" data-i18n="faq_a3">Assolutamente sì. Nessun dato viene inviato a server esterni: tutto viene elaborato localmente sul tuo telefono o computer. Puoi salvare automaticamente la tua intestazione e il tuo logo nel browser ed esportare un file di backup .json da ricaricare su qualsiasi altro dispositivo.</p>
         </details>
       </div>
     </section>
 
-    <!-- =================================================== -->
-    <!-- FIRMA VISIVA / LOGO LINKED PRIMA DEL FOOTER         -->
-    <!-- =================================================== -->
+    <!-- FIRMA -->
     <div class="max-w-6xl mx-auto px-4 pt-12 pb-2 flex flex-col items-center justify-center text-center">
-      <a href="https://ngwebdesigner.com" target="_blank" rel="noopener noreferrer"
-         title="Visita NG Web Designer - Siti web su misura"
-         class="inline-flex items-center justify-center opacity-90 hover:opacity-100 transition-all duration-300 hover:-translate-y-0.5">
+      <a href="https://ngwebdesigner.com" target="_blank" rel="noopener noreferrer" title="Visita NG Web Designer - Siti web su misura" class="inline-flex items-center justify-center opacity-90 hover:opacity-100 transition-all duration-300 hover:-translate-y-0.5">
         <img src="./Immagini/logotool.jpeg" alt="Business Kit Italia by NG Web Designer" class="h-16 sm:h-20 w-auto object-contain mix-blend-multiply">
       </a>
     </div>
-
   </main>
 
-  <!-- ========================================== -->
-  <!-- FOOTER                                     -->
-  <!-- ========================================== -->
+  <!-- FOOTER -->
   <footer class="bg-white border-t border-slate-200 py-5 mt-4">
     <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-500">
       <p data-i18n="footer_text">Strumenti gratuiti per freelance, artigiani e piccole attività in Italia.</p>
-      <p>
-        © 2026 <a href="https://ngwebdesigner.com" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold hover:underline">NG Web Designer</a>
-      </p>
+      <p>© 2026 <a href="https://ngwebdesigner.com" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold hover:underline">NG Web Designer</a></p>
     </div>
   </footer>
 
-  <!-- ========================================== -->
-  <!-- LOGICA JAVASCRIPT                          -->
-  <!-- ========================================== -->
   <script>
     let currentLang = localStorage.getItem('bk_lang') || 'it';
     let currentLogoDataUrl = localStorage.getItem('bk_quote_logo') || '';
-    let currentDocMode = 'quote';         // 'quote' | 'invoice'
-    let currentDocRegime = 'forfettario'; // 'forfettario' | 'ordinario'
-    let currentSimRegime = 'forfettario'; // 'forfettario' | 'ordinario'
+    let currentDocMode = 'quote';
+    let currentDocRegime = 'forfettario';
+    let currentSimRegime = 'forfettario';
+    let latestDocTotal = 0;
+
+    const ARCHIVE_KEY = 'bk_docs_archive_v1';
 
     function escapeHtml(str) {
       return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
     }
 
-    // 1. DIZIONARIO TRADUZIONI (IT / EN)
     const i18n = {
       it: {
-        nav_quote: "1. Preventivi PDF",
-        nav_invoice: "2. Fatture PDF",
-        nav_tax: "3. Simulatore P.IVA",
-        q_date: "Data",
-        q_logo_sec: "Logo Aziendale (Opzionale)",
-        q_logo_upload: "📁 Carica immagine logo (PNG, JPG)",
-        q_logo_remove: "Rimuovi logo",
-        q_sender_sec: "I Tuoi Dati (Fornitore)",
-        q_export_profile: "⬇ Esporta",
-        q_import_profile: "⬆ Carica",
-        q_client_sec: "Dati Cliente (Destinatario)",
-        q_items_sec: "Voci del Documento",
-        q_add_row: "+ Aggiungi riga",
-        doc_tax_settings: "Regime Fiscale & Imposte",
-        regime_forf: "Regime Forfettario",
-        regime_ord: "Ordinario (con IVA)",
-        q_forfettario_chk: "Dicitura Regime Forfettario (Esente IVA)",
-        doc_bollo_chk: "Aggiungi Marca da Bollo 2,00 € (oltre 77,47 €)",
-        doc_iva_label: "Aliquota IVA:",
-        doc_cassa_chk: "Rivalsa INPS / Cassa Previdenziale (+4%)",
-        doc_ritenuta_chk: "Ritenuta d'acconto (-20% sull'imponibile)",
-        doc_to: "SPETTABILE CLIENTE:",
-        doc_col_desc: "Descrizione Servizio / Prodotto",
-        doc_col_qty: "Qtà",
-        doc_col_price: "Prezzo",
-        doc_col_tot: "Totale",
-        q_cta_title: "Vuoi un sito web professionale per presentare i tuoi servizi?",
-        q_cta_desc: "Un preventivo o una fattura curata fanno la differenza, ma un sito web moderno ti porta clienti ogni giorno.",
-        q_cta_btn: "Contatta NG Web Designer",
-        tax_badge: "AGGIORNATO NORMATIVA ITALIA 2026",
-        tax_title: "Simulatore Netto Partita IVA (Forfettario & Ordinario)",
-        tax_subtitle: "Confronta quanto ti resta davvero in tasca tra tasse, contributi INPS, tutte le classi ATECO e i costi deducibili.",
-        sim_regime_label: "Regime Fiscale da Simulare",
-        sim_forf_title: "Regime Forfettario",
-        sim_forf_sub: "Flat tax 5% o 15% • Fino a 85.000 €",
-        sim_ord_title: "Regime Ordinario",
-        sim_ord_sub: "IRPEF a scaglioni • Scarico costi reali",
-        tax_label_rev: "Fatturato Annuo Previsto (€)",
-        tax_label_ateco: "Classe Attività / Coefficiente Redditività ATECO",
-        ateco_78: "78% — Attività professionali, Consulenti, Web, IT, Marketing, Medici, Avvocati",
-        ateco_67: "67% — Artigiani, Manifattura, Estetisti, Parrucchieri, Riparazioni, Servizi vari",
-        ateco_40_comm: "40% — Commercio all'ingrosso e al dettaglio, E-commerce, Negozi, Ambulanti",
-        ateco_40_food: "40% — Alloggio e Ristorazione (Bar, Ristoranti, Pizzerie, B&B, Affittacamere)",
-        ateco_54: "54% — Ambulanti di altri prodotti (non alimentari)",
-        ateco_62: "62% — Intermediari del commercio, Agenti e Rappresentanti di commercio",
-        ateco_86: "86% — Costruzioni, Edilizia e Attività immobiliari",
-        ateco_40_ind: "40% — Industrie alimentari e delle bevande",
-        tax_label_rate: "Aliquota Imposta Sostitutiva",
-        tax_rate_5_desc: "Primi 5 anni nuova attività",
-        tax_rate_15_desc: "Dal 6° anno in poi",
-        sim_costs_label: "Costi Aziendali Deducibili Annui (€)",
-        sim_costs_hint: "Inserisci spese deducibili annue (attrezzature, software, affitto, commercialista, auto, fornitori, ecc.).",
-        tax_label_inps: "Gestione Previdenziale (INPS)",
-        inps_sep: "Gestione Separata INPS (26,07% sul reddito)",
-        inps_art: "Artigiani (Quota fissa ~4.460 € + 24% eccedenza)",
-        inps_com: "Commercianti (Quota fissa ~4.549 € + 24,48% eccedenza)",
+        nav_quote: "1. Preventivi PDF", nav_invoice: "2. Fatture PDF", nav_tax: "3. Simulatore P.IVA",
+        q_date: "Data", q_logo_sec: "Logo Aziendale (Opzionale)", q_logo_upload: "📁 Carica immagine logo (PNG, JPG)", q_logo_remove: "Rimuovi logo",
+        q_sender_sec: "I Tuoi Dati (Fornitore)", q_export_profile: "⬇ Esporta", q_import_profile: "⬆ Carica",
+        q_client_sec: "Dati Cliente (Destinatario)", q_items_sec: "Voci del Documento", q_add_row: "+ Aggiungi riga",
+        doc_tax_settings: "Regime Fiscale & Imposte", regime_forf: "Regime Forfettario", regime_ord: "Ordinario (con IVA)",
+        q_forfettario_chk: "Dicitura Regime Forfettario (Esente IVA)", doc_bollo_chk: "Aggiungi Marca da Bollo 2,00 € (oltre 77,47 €)",
+        doc_iva_label: "Aliquota IVA:", doc_cassa_chk: "Rivalsa INPS / Cassa Previdenziale (+4%)", doc_ritenuta_chk: "Ritenuta d'acconto (-20% sull'imponibile)",
+        doc_to: "SPETTABILE CLIENTE:", doc_col_desc: "Descrizione Servizio / Prodotto", doc_col_qty: "Qtà", doc_col_price: "Prezzo", doc_col_tot: "Totale",
+        q_cta_title: "Vuoi un sito web professionale per presentare i tuoi servizi?", q_cta_desc: "Un preventivo o una fattura curata fanno la differenza, ma un sito web moderno ti porta clienti ogni giorno.", q_cta_btn: "Contatta NG Web Designer",
+        tax_badge: "AGGIORNATO NORMATIVA ITALIA 2026", tax_title: "Simulatore Netto Partita IVA (Forfettario & Ordinario)", tax_subtitle: "Confronta quanto ti resta davvero in tasca tra tasse, contributi INPS, tutte le classi ATECO e i costi deducibili.",
+        sim_regime_label: "Regime Fiscale da Simulare", sim_forf_title: "Regime Forfettario", sim_forf_sub: "Flat tax 5% o 15% • Fino a 85.000 €", sim_ord_title: "Regime Ordinario", sim_ord_sub: "IRPEF a scaglioni • Scarico costi reali",
+        tax_label_rev: "Fatturato Annuo Previsto (€)", tax_label_ateco: "Classe Attività / Coefficiente Redditività ATECO",
+        ateco_78: "78% — Attività professionali, Consulenti, Web, IT, Marketing, Medici, Avvocati", ateco_67: "67% — Artigiani, Manifattura, Estetisti, Parrucchieri, Riparazioni, Servizi vari",
+        ateco_40_comm: "40% — Commercio all'ingrosso e al dettaglio, E-commerce, Negozi, Ambulanti", ateco_40_food: "40% — Alloggio e Ristorazione (Bar, Ristoranti, Pizzerie, B&B, Affittacamere)",
+        ateco_54: "54% — Ambulanti di altri prodotti (non alimentari)", ateco_62: "62% — Intermediari del commercio, Agenti e Rappresentanti di commercio",
+        ateco_86: "86% — Costruzioni, Edilizia e Attività immobiliari", ateco_40_ind: "40% — Industrie alimentari e delle bevande",
+        tax_label_rate: "Aliquota Imposta Sostitutiva", tax_rate_5_desc: "Primi 5 anni nuova attività", tax_rate_15_desc: "Dal 6° anno in poi",
+        sim_costs_label: "Costi Aziendali Deducibili Annui (€)", sim_costs_hint: "Inserisci spese deducibili annue (attrezzature, software, affitto, commercialista, auto, fornitori, ecc.).",
+        tax_label_inps: "Gestione Previdenziale (INPS)", inps_sep: "Gestione Separata INPS (26,07% sul reddito)", inps_art: "Artigiani (Quota fissa ~4.460 € + 24% eccedenza)", inps_com: "Commercianti (Quota fissa ~4.549 € + 24,48% eccedenza)",
         inps_red_label: "Applica riduzione contributiva INPS del 35% (solo regime forfettario)",
-        res_net_month: "NETTO REALE IN TASCA (AL MESE)",
-        res_net_year: "NETTO ANNUO",
-        res_costs: "Costi deducibili sottratti:",
-        res_taxable: "Reddito Imponibile:",
-        res_inps: "Contributi INPS stimati:",
-        res_tax: "Imposte / IRPEF stimata:",
+        res_net_month: "NETTO REALE IN TASCA (AL MESE)", res_net_year: "NETTO ANNUO", res_costs: "Costi deducibili sottratti:", res_taxable: "Reddito Imponibile:", res_inps: "Contributi INPS stimati:", res_tax: "Imposte / IRPEF stimata:",
         tax_disclaimer: "* Simulazione indicativa a scopo informativo (esclusa IVA che è neutra per l'impresa). Verifica sempre i dati esatti con il tuo commercialista.",
-        cta_badge: "PER CHI AVVIA UN'ATTIVITÀ",
-        cta_title: "Hai aperto Partita IVA ma non hai ancora un sito web?",
-        cta_desc: "Realizzo siti web veloci, moderni e su misura per freelance, negozi e artigiani per farti trovare subito dai clienti su Google.",
-        cta_btn: "Scopri i pacchetti →",
-        faq_heading: "Domande Frequenti su Preventivi, Fatture e Partita IVA",
-        faq_subheading: "Informazioni utili per gestire al meglio preventivi, fatturazione e tassazione in Italia.",
-        faq_q1: "Come si calcola il netto della Partita IVA nel Regime Forfettario 2026?",
-        faq_a1: "Nel Regime Forfettario il reddito imponibile si ottiene moltiplicando il fatturato incassato per il coefficiente di redditività legato al proprio codice ATECO (es. 78% per professionisti, 67% per artigiani, 40% per commercio e ristorazione). Dal reddito imponibile si deducono i contributi INPS versati e si applica l'imposta sostitutiva al 5% per i primi 5 anni di nuova attività o al 15% dal 6° anno.",
-        faq_q2: "Quando è obbligatoria la marca da bollo da 2,00 € in fattura?",
-        faq_a2: "Sulle fatture emesse senza IVA (come nel Regime Forfettario) va applicata l'imposta di bollo da 2,00 € ogni volta che l'importo del documento supera i 77,47 €. Sui preventivi non va invece mai applicata la marca da bollo.",
-        faq_q3: "I miei dati aziendali, il logo e i preventivi sono al sicuro?",
-        faq_a3: "Assolutamente sì. Nessun dato viene inviato a server esterni: tutto viene elaborato localmente sul tuo telefono o computer. Puoi salvare automaticamente la tua intestazione e il tuo logo nel browser ed esportare un file di backup .json da ricaricare su qualsiasi altro dispositivo.",
+        cta_badge: "PER CHI AVVIA UN'ATTIVITÀ", cta_title: "Hai aperto Partita IVA ma non hai ancora un sito web?", cta_desc: "Realizzo siti web veloci, moderni e su misura per freelance, negozi e artigiani per farti trovare subito dai clienti su Google.", cta_btn: "Scopri i pacchetti →",
+        faq_heading: "Domande Frequenti su Preventivi, Fatture e Partita IVA", faq_subheading: "Informazioni utili per gestire al meglio preventivi, fatturazione e tassazione in Italia.",
+        faq_q1: "Come si calcola il netto della Partita IVA nel Regime Forfettario 2026?", faq_a1: "Nel Regime Forfettario il reddito imponibile si ottiene moltiplicando il fatturato incassato per il coefficiente di redditività legato al proprio codice ATECO (es. 78% per professionisti, 67% per artigiani, 40% per commercio e ristorazione). Dal reddito imponibile si deducono i contributi INPS versati e si applica l'imposta sostitutiva al 5% per i primi 5 anni di nuova attività o al 15% dal 6° anno.",
+        faq_q2: "Quando è obbligatoria la marca da bollo da 2,00 € in fattura?", faq_a2: "Sulle fatture emesse senza IVA (come nel Regime Forfettario) va applicata l'imposta di bollo da 2,00 € ogni volta che l'importo del documento supera i 77,47 €. Sui preventivi non va invece mai applicata la marca da bollo.",
+        faq_q3: "I miei dati aziendali, il logo e i preventivi sono al sicuro?", faq_a3: "Assolutamente sì. Nessun dato viene inviato a server esterni: tutto viene elaborato localmente sul tuo telefono o computer. Puoi salvare automaticamente la tua intestazione e il tuo logo nel browser ed esportare un file di backup .json da ricaricare su qualsiasi altro dispositivo.",
         footer_text: "Strumenti gratuiti per freelance, artigiani e piccole attività in Italia.",
-        toast_exported: "✓ Profilo (dati + logo) esportato con successo!",
-        toast_imported: "✓ Profilo caricato e applicato con successo!",
-        toast_import_err: "✕ File non valido. Seleziona un file .json esportato da Business Kit."
+        toast_exported: "✓ Profilo (dati + logo) esportato con successo!", toast_imported: "✓ Profilo caricato e applicato con successo!", toast_import_err: "✕ File non valido. Seleziona un file .json esportato da Business Kit."
       },
       en: {
-        nav_quote: "1. PDF Quotes",
-        nav_invoice: "2. PDF Invoices",
-        nav_tax: "3. Italy Tax Simulator",
-        q_date: "Date",
-        q_logo_sec: "Company Logo (Optional)",
-        q_logo_upload: "📁 Upload logo image (PNG, JPG)",
-        q_logo_remove: "Remove logo",
-        q_sender_sec: "Your Business Details",
-        q_export_profile: "⬇ Export",
-        q_import_profile: "⬆ Load",
-        q_client_sec: "Client Details",
-        q_items_sec: "Document Line Items",
-        q_add_row: "+ Add item",
-        doc_tax_settings: "Tax Regime & VAT Settings",
-        regime_forf: "Forfettario (Flat-Tax)",
-        regime_ord: "Ordinary (with VAT)",
-        q_forfettario_chk: "Include Regime Forfettario VAT-exempt note",
-        doc_bollo_chk: "Add €2.00 Stamp Duty (Marca da Bollo > €77.47)",
-        doc_iva_label: "VAT Rate (IVA):",
-        doc_cassa_chk: "INPS / Social Security Surcharge (+4%)",
-        doc_ritenuta_chk: "Withholding Tax (-20% Ritenuta d'acconto)",
-        doc_to: "PREPARED FOR:",
-        doc_col_desc: "Service / Product Description",
-        doc_col_qty: "Qty",
-        doc_col_price: "Price",
-        doc_col_tot: "Total",
-        q_cta_title: "Want a professional website to showcase your services?",
-        q_cta_desc: "A clean quote or invoice builds trust, and a modern website brings you new leads every day.",
-        q_cta_btn: "Contact NG Web Designer",
-        tax_badge: "ITALIAN TAX RULES 2026",
-        tax_title: "Italian VAT Net Simulator (Forfettario & Ordinary)",
-        tax_subtitle: "Compare your real take-home pay in Italy across flat-tax and ordinary IRPEF brackets, all ATECO classes, and deductible expenses.",
-        sim_regime_label: "Tax Regime to Simulate",
-        sim_forf_title: "Regime Forfettario",
-        sim_forf_sub: "5% or 15% flat tax • Up to €85,000",
-        sim_ord_title: "Ordinary Regime",
-        sim_ord_sub: "Progressive IRPEF • Deductible expenses",
-        tax_label_rev: "Expected Annual Revenue (€)",
-        tax_label_ateco: "Business Category / ATECO Coefficient",
-        ateco_78: "78% — Professionals, Consultants, Web, IT, Marketing, Doctors, Lawyers",
-        ateco_67: "67% — Artisans, Manufacturing, Beauty, Hairdressers, Repairs, Services",
-        ateco_40_comm: "40% — Wholesale & Retail Trade, E-commerce, Shops, Street Vendors",
-        ateco_40_food: "40% — Accommodation & Food Service (Bars, Restaurants, B&Bs)",
-        ateco_54: "54% — Non-food Street Vendors",
-        ateco_62: "62% — Sales Agents & Commercial Brokers",
-        ateco_86: "86% — Construction, Building & Real Estate",
-        ateco_40_ind: "40% — Food & Beverage Manufacturing",
-        tax_label_rate: "Substitute Tax Rate",
-        tax_rate_5_desc: "First 5 years (Startup)",
-        tax_rate_15_desc: "Standard rate",
-        sim_costs_label: "Annual Deductible Business Costs (€)",
-        sim_costs_hint: "Enter deductible expenses (equipment, software, rent, accountant, suppliers, etc.).",
-        tax_label_inps: "Social Security Fund (INPS)",
-        inps_sep: "INPS Gestione Separata (26.07% on taxable income)",
-        inps_art: "Artisans (~€4,460 fixed + 24% above threshold)",
-        inps_com: "Merchants (~€4,549 fixed + 24.48% above threshold)",
+        nav_quote: "1. PDF Quotes", nav_invoice: "2. PDF Invoices", nav_tax: "3. Italy Tax Simulator",
+        q_date: "Date", q_logo_sec: "Company Logo (Optional)", q_logo_upload: "📁 Upload logo image (PNG, JPG)", q_logo_remove: "Remove logo",
+        q_sender_sec: "Your Business Details", q_export_profile: "⬇ Export", q_import_profile: "⬆ Load",
+        q_client_sec: "Client Details", q_items_sec: "Document Line Items", q_add_row: "+ Add item",
+        doc_tax_settings: "Tax Regime & VAT Settings", regime_forf: "Forfettario (Flat-Tax)", regime_ord: "Ordinary (with VAT)",
+        q_forfettario_chk: "Include Regime Forfettario VAT-exempt note", doc_bollo_chk: "Add €2.00 Stamp Duty (Marca da Bollo > €77.47)",
+        doc_iva_label: "VAT Rate (IVA):", doc_cassa_chk: "INPS / Social Security Surcharge (+4%)", doc_ritenuta_chk: "Withholding Tax (-20% Ritenuta d'acconto)",
+        doc_to: "PREPARED FOR:", doc_col_desc: "Service / Product Description", doc_col_qty: "Qty", doc_col_price: "Price", doc_col_tot: "Total",
+        q_cta_title: "Want a professional website to showcase your services?", q_cta_desc: "A clean quote or invoice builds trust, and a modern website brings you new leads every day.", q_cta_btn: "Contact NG Web Designer",
+        tax_badge: "ITALIAN TAX RULES 2026", tax_title: "Italian VAT Net Simulator (Forfettario & Ordinary)", tax_subtitle: "Compare your real take-home pay in Italy across flat-tax and ordinary IRPEF brackets, all ATECO classes, and deductible expenses.",
+        sim_regime_label: "Tax Regime to Simulate", sim_forf_title: "Regime Forfettario", sim_forf_sub: "5% or 15% flat tax • Up to €85,000", sim_ord_title: "Ordinary Regime", sim_ord_sub: "Progressive IRPEF • Deductible expenses",
+        tax_label_rev: "Expected Annual Revenue (€)", tax_label_ateco: "Business Category / ATECO Coefficient",
+        ateco_78: "78% — Professionals, Consultants, Web, IT, Marketing, Doctors, Lawyers", ateco_67: "67% — Artisans, Manufacturing, Beauty, Hairdressers, Repairs, Services",
+        ateco_40_comm: "40% — Wholesale & Retail Trade, E-commerce, Shops, Street Vendors", ateco_40_food: "40% — Accommodation & Food Service (Bars, Restaurants, B&Bs)",
+        ateco_54: "54% — Non-food Street Vendors", ateco_62: "62% — Sales Agents & Commercial Brokers",
+        ateco_86: "86% — Construction, Building & Real Estate", ateco_40_ind: "40% — Food & Beverage Manufacturing",
+        tax_label_rate: "Substitute Tax Rate", tax_rate_5_desc: "First 5 years (Startup)", tax_rate_15_desc: "Standard rate",
+        sim_costs_label: "Annual Deductible Business Costs (€)", sim_costs_hint: "Enter deductible expenses (equipment, software, rent, accountant, suppliers, etc.).",
+        tax_label_inps: "Social Security Fund (INPS)", inps_sep: "INPS Gestione Separata (26.07% on taxable income)", inps_art: "Artisans (~€4,460 fixed + 24% above threshold)", inps_com: "Merchants (~€4,549 fixed + 24.48% above threshold)",
         inps_red_label: "Apply 35% INPS contribution reduction (Forfettario only)",
-        res_net_month: "ESTIMATED MONTHLY NET INCOME",
-        res_net_year: "ANNUAL NET",
-        res_costs: "Deductible costs subtracted:",
-        res_taxable: "Taxable Income:",
-        res_inps: "Estimated INPS Contributions:",
-        res_tax: "Estimated Income Tax / IRPEF:",
+        res_net_month: "ESTIMATED MONTHLY NET INCOME", res_net_year: "ANNUAL NET", res_costs: "Deductible costs subtracted:", res_taxable: "Taxable Income:", res_inps: "Estimated INPS Contributions:", res_tax: "Estimated Income Tax / IRPEF:",
         tax_disclaimer: "* Indicative simulation for informational purposes (excluding VAT). Always confirm exact figures with an Italian accountant.",
-        cta_badge: "FOR NEW BUSINESSES IN ITALY",
-        cta_title: "Starting your freelance or local business without a website?",
-        cta_desc: "I build fast, custom websites for freelancers, shops, and artisans to attract local customers on Google.",
-        cta_btn: "View Packages →",
-        faq_heading: "Frequently Asked Questions (Quotes, Invoices & Italian Tax)",
-        faq_subheading: "Helpful answers on managing quotes, invoices, and taxes in Italy.",
-        faq_q1: "How is net income calculated under Italy's Regime Forfettario 2026?",
-        faq_a1: "Your gross revenue is multiplied by the ATECO profitability coefficient (from 40% to 86%) to determine your taxable base. INPS social security contributions are deducted, and the remaining amount is taxed at 5% (for the first 5 years) or 15%.",
-        faq_q2: "When is the €2.00 stamp duty (Marca da Bollo) required on an invoice?",
-        faq_a2: "For VAT-exempt invoices (such as Regime Forfettario) exceeding €77.47, a €2.00 virtual stamp duty is mandatory. Quotes/estimates never require a stamp duty.",
-        faq_q3: "Are my company details, logo, and documents stored securely?",
-        faq_a3: "Yes. Everything runs 100% locally in your browser—no data is ever uploaded to external servers. You can export a .json backup file of your business details and logo anytime.",
+        cta_badge: "FOR NEW BUSINESSES IN ITALY", cta_title: "Starting your freelance or local business without a website?", cta_desc: "I build fast, custom websites for freelancers, shops, and artisans to attract local customers on Google.", cta_btn: "View Packages →",
+        faq_heading: "Frequently Asked Questions (Quotes, Invoices & Italian Tax)", faq_subheading: "Helpful answers on managing quotes, invoices, and taxes in Italy.",
+        faq_q1: "How is net income calculated under Italy's Regime Forfettario 2026?", faq_a1: "Your gross revenue is multiplied by the ATECO profitability coefficient (from 40% to 86%) to determine your taxable base. INPS social security contributions are deducted, and the remaining amount is taxed at 5% (for the first 5 years) or 15%.",
+        faq_q2: "When is the €2.00 stamp duty (Marca da Bollo) required on an invoice?", faq_a2: "For VAT-exempt invoices (such as Regime Forfettario) exceeding €77.47, a €2.00 virtual stamp duty is mandatory. Quotes/estimates never require a stamp duty.",
+        faq_q3: "Are my company details, logo, and documents stored securely?", faq_a3: "Yes. Everything runs 100% locally in your browser—no data is ever uploaded to external servers. You can export a .json backup file of your business details and logo anytime.",
         footer_text: "Free tools for freelancers, artisans, and small businesses in Italy.",
-        toast_exported: "✓ Profile (details + logo) exported successfully!",
-        toast_imported: "✓ Profile loaded and applied!",
-        toast_import_err: "✕ Invalid file. Please select a .json file exported from Business Kit."
+        toast_exported: "✓ Profile (details + logo) exported successfully!", toast_imported: "✓ Profile loaded and applied!", toast_import_err: "✕ Invalid file. Please select a .json file exported from Business Kit."
       }
     };
 
-    // 2. CAMBIO LINGUA
     function setLanguage(lang) {
       currentLang = lang;
       localStorage.setItem('bk_lang', lang);
-
-      document.getElementById('lang-it').className = lang === 'it'
-        ? 'px-2.5 py-1 rounded-md font-bold bg-white text-blue-600 shadow-sm cursor-pointer transition-all duration-200'
-        : 'px-2.5 py-1 rounded-md font-bold text-slate-500 hover:text-slate-900 cursor-pointer transition-all duration-200';
-      document.getElementById('lang-en').className = lang === 'en'
-        ? 'px-2.5 py-1 rounded-md font-bold bg-white text-blue-600 shadow-sm cursor-pointer transition-all duration-200'
-        : 'px-2.5 py-1 rounded-md font-bold text-slate-500 hover:text-slate-900 cursor-pointer transition-all duration-200';
-
+      document.getElementById('lang-it').className = lang === 'it' ? 'px-2.5 py-1 rounded-md font-bold bg-white text-blue-600 shadow-sm cursor-pointer transition-all duration-200' : 'px-2.5 py-1 rounded-md font-bold text-slate-500 hover:text-slate-900 cursor-pointer transition-all duration-200';
+      document.getElementById('lang-en').className = lang === 'en' ? 'px-2.5 py-1 rounded-md font-bold bg-white text-blue-600 shadow-sm cursor-pointer transition-all duration-200' : 'px-2.5 py-1 rounded-md font-bold text-slate-500 hover:text-slate-900 cursor-pointer transition-all duration-200';
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (i18n[lang][key]) {
-          el.textContent = i18n[lang][key];
-        }
+        if (i18n[lang][key]) el.textContent = i18n[lang][key];
       });
-
       updateDocTextsByMode();
       calculateTaxSim();
       updateDocPreview();
     }
 
-    // 3. SWITCH TRA LE 3 SCHEDE PRINCIPALI (1. Preventivi, 2. Fatture, 3. Simulatore)
     function switchMainTab(tab) {
       const secDoc = document.getElementById('section-doc');
       const secTax = document.getElementById('section-tax');
-
       ['tab-quote', 'tab-invoice', 'tab-tax'].forEach(id => {
         document.getElementById(id).className = 'flex-1 md:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition-all duration-200 cursor-pointer';
       });
@@ -941,90 +801,54 @@
       if (tab === 'quote' || tab === 'invoice') {
         secTax.classList.add('hidden');
         secDoc.classList.remove('hidden');
-        secDoc.classList.remove('animate-section');
-        void secDoc.offsetWidth;
-        secDoc.classList.add('animate-section');
-
         currentDocMode = tab;
         const numInput = document.getElementById('docNumber');
-        if (tab === 'invoice' && numInput.value.startsWith('PREV-')) {
-          numInput.value = numInput.value.replace('PREV-', 'FATT-');
-        } else if (tab === 'quote' && numInput.value.startsWith('FATT-')) {
-          numInput.value = numInput.value.replace('FATT-', 'PREV-');
-        }
-
+        if (tab === 'invoice' && numInput.value.startsWith('PREV-')) numInput.value = numInput.value.replace('PREV-', 'FATT-');
+        if (tab === 'quote' && numInput.value.startsWith('FATT-')) numInput.value = numInput.value.replace('FATT-', 'PREV-');
         updateDocTextsByMode();
         updateDocPreview();
       } else {
         secDoc.classList.add('hidden');
         secTax.classList.remove('hidden');
-        secTax.classList.remove('animate-section');
-        void secTax.offsetWidth;
-        secTax.classList.add('animate-section');
         calculateTaxSim();
       }
     }
 
     function updateDocTextsByMode() {
       const isInv = currentDocMode === 'invoice';
-      const badge = document.getElementById('docBadge');
-      const title = document.getElementById('docMainTitle');
-      const sub = document.getElementById('docMainSubtitle');
-      const lblNum = document.getElementById('lblDocNum');
-      const prevTitle = document.getElementById('prevDocTitle');
-      const btnPdf = document.getElementById('btnDownloadPdf');
+      document.getElementById('docBadge').textContent = currentLang === 'it'
+        ? (isInv ? "100% GRATUITO • FATTURA PROFORMA / CORTESIA" : "100% GRATUITO • ZERO REGISTRAZIONE")
+        : (isInv ? "100% FREE • PROFORMA / COMMERCIAL INVOICE" : "100% FREE • NO SIGN-UP");
+      document.getElementById('docMainTitle').textContent = currentLang === 'it'
+        ? (isInv ? "Generatore di Fatture PDF Istantanee" : "Generatore di Preventivi PDF Istantanei")
+        : (isInv ? "Instant PDF Invoice Generator" : "Instant PDF Quote / Estimate Generator");
+      document.getElementById('docMainSubtitle').textContent = currentLang === 'it'
+        ? (isInv ? "Compila la tua fattura (Forfettaria o Ordinaria con IVA) e scarica subito il PDF pronto da inviare al cliente." : "Compila i campi dal telefono o dal PC e scarica un preventivo professionale pronto da inviare su WhatsApp o email.")
+        : (isInv ? "Fill in your invoice (Flat-tax or Standard VAT) and download a clean PDF ready for your client." : "Fill in the fields from your phone or PC and download a clean PDF quote ready for WhatsApp or email.");
+      document.getElementById('lblDocNum').textContent = currentLang === 'it' ? (isInv ? "N° Fattura" : "N° Preventivo") : (isInv ? "Invoice #" : "Quote #");
+      document.getElementById('prevDocTitle').textContent = currentLang === 'it' ? (isInv ? "FATTURA" : "PREVENTIVO") : (isInv ? "INVOICE" : "ESTIMATE / QUOTE");
+      document.getElementById('btnDownloadPdf').textContent = currentLang === 'it' ? (isInv ? "⬇ SCARICA FATTURA IN PDF" : "⬇ SCARICA PREVENTIVO IN PDF") : (isInv ? "⬇ DOWNLOAD PDF INVOICE" : "⬇ DOWNLOAD PDF QUOTE");
+
       const bolloWrap = document.getElementById('docBolloWrapper');
+      if (isInv) bolloWrap.classList.remove('hidden');
+      else { bolloWrap.classList.add('hidden'); document.getElementById('docBolloChk').checked = false; }
+    }
 
-      if (currentLang === 'it') {
-        badge.textContent = isInv ? "100% GRATUITO • FATTURA PROFORMA / CORTESIA" : "100% GRATUITO • ZERO REGISTRAZIONE";
-        title.textContent = isInv ? "Generatore di Fatture PDF Istantanee" : "Generatore di Preventivi PDF Istantanei";
-        sub.textContent = isInv
-          ? "Compila la tua fattura (Forfettaria o Ordinaria con IVA) e scarica subito il PDF pronto da inviare al cliente."
-          : "Compila i campi dal telefono o dal PC e scarica un preventivo professionale pronto da inviare su WhatsApp o email.";
-        lblNum.textContent = isInv ? "N° Fattura" : "N° Preventivo";
-        prevTitle.textContent = isInv ? "FATTURA" : "PREVENTIVO";
-        btnPdf.textContent = isInv ? "⬇ SCARICA FATTURA IN PDF" : "⬇ SCARICA PREVENTIVO IN PDF";
-      } else {
-        badge.textContent = isInv ? "100% FREE • PROFORMA / COMMERCIAL INVOICE" : "100% FREE • NO SIGN-UP";
-        title.textContent = isInv ? "Instant PDF Invoice Generator" : "Instant PDF Quote / Estimate Generator";
-        sub.textContent = isInv
-          ? "Fill in your invoice (Flat-tax or Standard VAT) and download a clean PDF ready for your client."
-          : "Fill in the fields from your phone or PC and download a clean PDF quote ready for WhatsApp or email.";
-        lblNum.textContent = isInv ? "Invoice #" : "Quote #";
-        prevTitle.textContent = isInv ? "INVOICE" : "ESTIMATE / QUOTE";
-        btnPdf.textContent = isInv ? "⬇ DOWNLOAD PDF INVOICE" : "⬇ DOWNLOAD PDF QUOTE";
-      }
-
-      if (isInv) {
-        bolloWrap.classList.remove('hidden');
-      } else {
-        bolloWrap.classList.add('hidden');
-        document.getElementById('docBolloChk').checked = false;
-      }
+    function toggleQrIbanPanel() {
+      const enabled = document.getElementById('docQrChk').checked;
+      document.getElementById('qrIbanPanel').classList.toggle('hidden', !enabled);
     }
 
     function setDocRegime(regime) {
       currentDocRegime = regime;
-      const btnForf = document.getElementById('btnDocRegimeForf');
-      const btnOrd = document.getElementById('btnDocRegimeOrd');
-      const forfOpts = document.getElementById('docForfOptions');
-      const ordOpts = document.getElementById('docOrdOptions');
-
-      if (regime === 'forfettario') {
-        btnForf.className = 'py-1.5 px-2 rounded-lg text-xs font-bold border border-blue-600 bg-blue-50 text-blue-700 cursor-pointer transition';
-        btnOrd.className = 'py-1.5 px-2 rounded-lg text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 cursor-pointer transition';
-        forfOpts.classList.remove('hidden');
-        ordOpts.classList.add('hidden');
-      } else {
-        btnOrd.className = 'py-1.5 px-2 rounded-lg text-xs font-bold border border-blue-600 bg-blue-50 text-blue-700 cursor-pointer transition';
-        btnForf.className = 'py-1.5 px-2 rounded-lg text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 cursor-pointer transition';
-        ordOpts.classList.remove('hidden');
-        forfOpts.classList.add('hidden');
-      }
+      const isForf = regime === 'forfettario';
+      document.getElementById('btnDocRegimeForf').className = isForf ? 'py-1.5 px-2 rounded-lg text-xs font-bold border border-blue-600 bg-blue-50 text-blue-700 cursor-pointer transition' : 'py-1.5 px-2 rounded-lg text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 cursor-pointer transition';
+      document.getElementById('btnDocRegimeOrd').className = !isForf ? 'py-1.5 px-2 rounded-lg text-xs font-bold border border-blue-600 bg-blue-50 text-blue-700 cursor-pointer transition' : 'py-1.5 px-2 rounded-lg text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 cursor-pointer transition';
+      document.getElementById('docForfOptions').classList.toggle('hidden', !isForf);
+      document.getElementById('docOrdOptions').classList.toggle('hidden', isForf);
       updateDocPreview();
     }
 
-    // 4. LOGICA LOGO, SALVATAGGIO & ESPORTA/IMPORTA PROFILO (.JSON)
     function showProfileToast(message, isError = false) {
       const toast = document.getElementById('profileToast');
       toast.textContent = message;
@@ -1032,43 +856,28 @@
         ? 'animate-row text-[11px] font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-md'
         : 'animate-row text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-md';
       toast.classList.remove('hidden');
-
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => { toast.classList.add('hidden'); }, 4000);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 4000);
     }
 
     function handleLogoUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
-
       const reader = new FileReader();
-      reader.onload = function(e) {
+      reader.onload = e => {
         const img = new Image();
-        img.onload = function() {
+        img.onload = () => {
           const canvas = document.createElement('canvas');
           const maxDim = 300;
-          let width = img.width;
-          let height = img.height;
-
+          let { width, height } = img;
           if (width > maxDim || height > maxDim) {
-            if (width > height) {
-              height = Math.round((height * maxDim) / width);
-              width = maxDim;
-            } else {
-              width = Math.round((width * maxDim) / height);
-              height = maxDim;
-            }
+            if (width > height) { height = Math.round((height * maxDim) / width); width = maxDim; }
+            else { width = Math.round((width * maxDim) / height); height = maxDim; }
           }
-
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, width, height);
-
+          canvas.width = width; canvas.height = height;
+          canvas.getContext('2d').drawImage(img, 0, 0, width, height);
           currentLogoDataUrl = canvas.toDataURL('image/png');
-          try {
-            localStorage.setItem('bk_quote_logo', currentLogoDataUrl);
-          } catch (err) {}
+          try { localStorage.setItem('bk_quote_logo', currentLogoDataUrl); } catch (err) {}
           applyLogoToPreview();
         };
         img.src = e.target.result;
@@ -1079,15 +888,8 @@
     function applyLogoToPreview() {
       const imgEl = document.getElementById('prevLogoImg');
       const removeBtn = document.getElementById('removeLogoBtn');
-      if (currentLogoDataUrl) {
-        imgEl.src = currentLogoDataUrl;
-        imgEl.classList.remove('hidden');
-        removeBtn.classList.remove('hidden');
-      } else {
-        imgEl.src = '';
-        imgEl.classList.add('hidden');
-        removeBtn.classList.add('hidden');
-      }
+      if (currentLogoDataUrl) { imgEl.src = currentLogoDataUrl; imgEl.classList.remove('hidden'); removeBtn.classList.remove('hidden'); }
+      else { imgEl.src = ''; imgEl.classList.add('hidden'); removeBtn.classList.add('hidden'); }
     }
 
     function removeLogo() {
@@ -1098,13 +900,14 @@
     }
 
     function saveSenderData() {
-      const data = {
+      localStorage.setItem('bk_quote_sender', JSON.stringify({
         senderName: document.getElementById('docSenderName').value,
         senderInfo: document.getElementById('docSenderInfo').value,
         forfettario: document.getElementById('docForfNoteChk').checked,
+        qrEnabled: document.getElementById('docQrChk').checked,
+        iban: document.getElementById('docIbanInput').value,
         notes: document.getElementById('docNotesInput').value
-      };
-      localStorage.setItem('bk_quote_sender', JSON.stringify(data));
+      }));
     }
 
     function loadSenderData() {
@@ -1114,86 +917,69 @@
           if (saved.senderName !== undefined) document.getElementById('docSenderName').value = saved.senderName;
           if (saved.senderInfo !== undefined) document.getElementById('docSenderInfo').value = saved.senderInfo;
           if (saved.forfettario !== undefined) document.getElementById('docForfNoteChk').checked = saved.forfettario;
+          if (saved.qrEnabled !== undefined) document.getElementById('docQrChk').checked = Boolean(saved.qrEnabled);
+          if (saved.iban !== undefined) document.getElementById('docIbanInput').value = saved.iban;
           if (saved.notes !== undefined) document.getElementById('docNotesInput').value = saved.notes;
-          else if (saved.validDays !== undefined) document.getElementById('docNotesInput').value = saved.validDays;
         }
       } catch (e) {}
+      toggleQrIbanPanel();
       applyLogoToPreview();
     }
 
     function exportProfile() {
-      const profilePayload = {
-        app: "BusinessKitItalia",
-        version: 2,
-        exportedAt: new Date().toISOString(),
+      const payload = {
+        app: "BusinessKitItalia", version: 2, exportedAt: new Date().toISOString(),
         senderName: document.getElementById('docSenderName').value,
         senderInfo: document.getElementById('docSenderInfo').value,
+        iban: document.getElementById('docIbanInput').value,
         forfettario: document.getElementById('docForfNoteChk').checked,
         notes: document.getElementById('docNotesInput').value,
         logoDataUrl: currentLogoDataUrl || ""
       };
-
-      const blob = new Blob([JSON.stringify(profilePayload, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      const slug = (profilePayload.senderName || 'profilo').toLowerCase().replace(/[^a-z0-9]/g, '_').replace(/_+/g, '_');
       a.href = url;
-      a.download = `${slug}_businesskit.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+      a.download = `${(payload.senderName || 'profilo').toLowerCase().replace(/[^a-z0-9]/g, '_')}_businesskit.json`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
       URL.revokeObjectURL(url);
-
       showProfileToast(i18n[currentLang].toast_exported);
     }
 
     function importProfile(event) {
       const file = event.target.files[0];
       if (!file) return;
-
       const reader = new FileReader();
-      reader.onload = function(e) {
+      reader.onload = e => {
         try {
           const data = JSON.parse(e.target.result);
-          if (!data || data.app !== "BusinessKitItalia") throw new Error("Formato non riconosciuto");
-
+          if (!data || data.app !== "BusinessKitItalia") throw new Error("Invalid");
           if (data.senderName !== undefined) document.getElementById('docSenderName').value = data.senderName;
           if (data.senderInfo !== undefined) document.getElementById('docSenderInfo').value = data.senderInfo;
+          if (data.iban !== undefined) document.getElementById('docIbanInput').value = data.iban;
           if (data.forfettario !== undefined) document.getElementById('docForfNoteChk').checked = Boolean(data.forfettario);
           if (data.notes !== undefined) document.getElementById('docNotesInput').value = data.notes;
-          else if (data.validDays !== undefined) document.getElementById('docNotesInput').value = data.validDays;
-
-          if (data.logoDataUrl) {
-            currentLogoDataUrl = data.logoDataUrl;
-            try { localStorage.setItem('bk_quote_logo', currentLogoDataUrl); } catch (err) {}
-          } else {
-            removeLogo();
-          }
-
-          saveSenderData();
-          applyLogoToPreview();
-          updateDocPreview();
+          if (data.logoDataUrl) { currentLogoDataUrl = data.logoDataUrl; try { localStorage.setItem('bk_quote_logo', currentLogoDataUrl); } catch (err) {} }
+          else removeLogo();
+          saveSenderData(); applyLogoToPreview(); updateDocPreview();
           showProfileToast(i18n[currentLang].toast_imported);
         } catch (err) {
           showProfileToast(i18n[currentLang].toast_import_err, true);
-        } finally {
-          event.target.value = '';
-        }
+        } finally { event.target.value = ''; }
       };
       reader.readAsText(file);
     }
 
-    // 5. LOGICA RIGHE E ANTEPRIMA PREVENTIVO / FATTURA
     let docItems = [
       { desc: "Realizzazione Sito Web Vetrina Responsive", qty: 1, price: 650 },
       { desc: "Configurazione Dominio, Hosting e SEO Base", qty: 1, price: 150 }
     ];
 
     function initDocEditor() {
-      const today = new Date().toISOString().split('T')[0];
-      document.getElementById('docDate').value = today;
+      document.getElementById('docDate').value = new Date().toISOString().split('T')[0];
       loadSenderData();
       renderDocRowsEditor();
+      renderArchive();
       updateDocTextsByMode();
       updateDocPreview();
     }
@@ -1201,320 +987,429 @@
     function renderDocRowsEditor(animateLast = false) {
       const container = document.getElementById('docRowsEditor');
       container.innerHTML = '';
-
       docItems.forEach((item, index) => {
         const isLast = animateLast && index === docItems.length - 1;
         const row = document.createElement('div');
-        row.className = `grid grid-cols-12 gap-1.5 items-center bg-slate-50 p-2 rounded-lg border border-slate-200 transition-colors hover:border-slate-300 ${isLast ? 'animate-row' : ''}`;
+        row.className = `grid grid-cols-12 gap-1.5 items-center bg-slate-50 p-2 rounded-lg border border-slate-200 ${isLast ? 'animate-row' : ''}`;
         row.innerHTML = `
-          <input type="text" value="${escapeHtml(item.desc)}" placeholder="Descrizione" oninput="updateItemField(${index}, 'desc', this.value)"
-            class="col-span-6 bg-white border border-slate-300 rounded px-2 py-1.5 text-xs focus:outline-none focus:border-blue-600 transition" />
-          <input type="number" value="${item.qty}" min="1" oninput="updateItemField(${index}, 'qty', this.value)"
-            class="col-span-2 bg-white border border-slate-300 rounded px-2 py-1.5 text-xs text-center focus:outline-none focus:border-blue-600 transition" />
-          <input type="number" value="${item.price}" min="0" step="10" oninput="updateItemField(${index}, 'price', this.value)"
-            class="col-span-3 bg-white border border-slate-300 rounded px-2 py-1.5 text-xs text-right focus:outline-none focus:border-blue-600 transition" />
-          <button type="button" onclick="removeDocRow(${index})" class="col-span-1 text-rose-500 hover:text-rose-700 font-bold text-xs text-center cursor-pointer transition">✕</button>
+          <input type="text" value="${escapeHtml(item.desc)}" oninput="updateItemField(${index}, 'desc', this.value)" class="col-span-6 bg-white border border-slate-300 rounded px-2 py-1.5 text-xs" />
+          <input type="number" value="${item.qty}" min="1" oninput="updateItemField(${index}, 'qty', this.value)" class="col-span-2 bg-white border border-slate-300 rounded px-2 py-1.5 text-xs text-center" />
+          <input type="number" value="${item.price}" min="0" step="10" oninput="updateItemField(${index}, 'price', this.value)" class="col-span-3 bg-white border border-slate-300 rounded px-2 py-1.5 text-xs text-right" />
+          <button type="button" onclick="removeDocRow(${index})" class="col-span-1 text-rose-500 hover:text-rose-700 font-bold text-xs text-center cursor-pointer">✕</button>
         `;
         container.appendChild(row);
       });
     }
 
-    function addDocRow() {
-      docItems.push({ desc: "Nuovo servizio / prodotto", qty: 1, price: 100 });
-      renderDocRowsEditor(true);
-      updateDocPreview();
-    }
-
-    function removeDocRow(index) {
-      if (docItems.length > 1) {
-        docItems.splice(index, 1);
-        renderDocRowsEditor(false);
-        updateDocPreview();
-      }
-    }
-
-    function updateItemField(index, field, value) {
-      if (field === 'desc') {
-        docItems[index].desc = value;
-      } else {
-        docItems[index][field] = parseFloat(value) || 0;
-      }
-      updateDocPreview();
-    }
+    function addDocRow() { docItems.push({ desc: "Nuovo servizio / prodotto", qty: 1, price: 100 }); renderDocRowsEditor(true); updateDocPreview(); }
+    function removeDocRow(i) { if (docItems.length > 1) { docItems.splice(i, 1); renderDocRowsEditor(false); updateDocPreview(); } }
+    function updateItemField(i, field, val) { docItems[i][field] = field === 'desc' ? val : (parseFloat(val) || 0); updateDocPreview(); }
 
     function formatCurrency(num) {
       return num.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
     }
 
-    function updateDocPreview() {
-      document.getElementById('prevNumber').textContent = document.getElementById('docNumber').value || 'DOC-01';
-      
-      const rawDate = document.getElementById('docDate').value;
-      if (rawDate) {
-        const parts = rawDate.split('-');
-        document.getElementById('prevDate').textContent = `${parts[2]}/${parts[1]}/${parts[0]}`;
+    function normalizeIban(raw) {
+      const cleaned = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      return /^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$/.test(cleaned) ? cleaned : '';
+    }
+
+    function renderSepaQr(rawIban, beneficiary, amount, remittance) {
+      const qrBox = document.getElementById('prevQrBox');
+      const container = document.getElementById('qrCodeContainer');
+      const ibanLabel = document.getElementById('prevQrIbanLabel');
+      const warnEl = document.getElementById('qrWarningText');
+      const enabled = document.getElementById('docQrChk').checked;
+      container.innerHTML = '';
+
+      if (!enabled) {
+        qrBox.classList.add('hidden');
+        qrBox.classList.remove('flex');
+        return;
       }
 
-      document.getElementById('prevSenderName').textContent = document.getElementById('docSenderName').value || (currentLang === 'it' ? 'La Tua Attività / Nome' : 'Your Business Name');
-      document.getElementById('prevSenderInfo').textContent = document.getElementById('docSenderInfo').value || 'P.IVA 00000000000 • Italia';
+      if (currentDocMode !== 'invoice') {
+        warnEl.textContent = "ℹ Il QR Code bonifico SEPA viene mostrato sull'anteprima e sul PDF solo quando sei su 2. Fatture PDF.";
+        qrBox.classList.add('hidden');
+        qrBox.classList.remove('flex');
+        return;
+      }
 
-      document.getElementById('prevClientName').textContent = document.getElementById('docClientName').value || (currentLang === 'it' ? 'Spett.le Cliente' : 'Client Name');
+      const iban = normalizeIban(rawIban);
+      if (!iban) {
+        warnEl.textContent = "⚠ Inserisci un IBAN completo e valido (es. IT60...) per generare il QR Code. Controlla sempre che sia esatto.";
+        qrBox.classList.add('hidden');
+        qrBox.classList.remove('flex');
+        return;
+      }
+
+      warnEl.textContent = "⚠ Controlla con attenzione che l'IBAN sia corretto prima di inviare la fattura: un errore nel QR può far partire il bonifico verso un conto sbagliato.";
+
+      const payload = [
+        'BCD', '002', '1', 'SCT', '',
+        (beneficiary || 'Beneficiario').slice(0, 70),
+        iban,
+        amount > 0 ? `EUR${amount.toFixed(2)}` : '',
+        '',
+        (remittance || '').slice(0, 140)
+      ].join('\n');
+
+      if (typeof QRCode !== 'undefined') {
+        new QRCode(container, { text: payload, width: 78, height: 78, correctLevel: QRCode.CorrectLevel.M });
+        ibanLabel.textContent = iban;
+        qrBox.classList.remove('hidden');
+        qrBox.classList.add('flex');
+      }
+    }
+
+    function updateDocPreview() {
+      const docNum = document.getElementById('docNumber').value || 'DOC-01';
+      document.getElementById('prevNumber').textContent = docNum;
+      const rawDate = document.getElementById('docDate').value;
+      if (rawDate) { const p = rawDate.split('-'); document.getElementById('prevDate').textContent = `${p[2]}/${p[1]}/${p[0]}`; }
+
+      const senderName = document.getElementById('docSenderName').value || (currentLang === 'it' ? 'La Tua Attività / Nome' : 'Your Business Name');
+      const senderInfo = document.getElementById('docSenderInfo').value || 'P.IVA 00000000000 • Italia';
+      document.getElementById('prevSenderName').textContent = senderName;
+      document.getElementById('prevSenderInfo').textContent = senderInfo;
+
+      const clientName = document.getElementById('docClientName').value || (currentLang === 'it' ? 'Spett.le Cliente' : 'Client Name');
+      document.getElementById('prevClientName').textContent = clientName;
       document.getElementById('prevClientInfo').textContent = document.getElementById('docClientInfo').value || '';
 
       const tbody = document.getElementById('prevItemsBody');
       tbody.innerHTML = '';
       let subtotal = 0;
-
       docItems.forEach(item => {
         const lineTotal = item.qty * item.price;
         subtotal += lineTotal;
-
         const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td class="py-2.5 pr-2 font-medium text-slate-800">${escapeHtml(item.desc) || '-'}</td>
-          <td class="py-2.5 text-center text-slate-600">${item.qty}</td>
-          <td class="py-2.5 text-right text-slate-600">${formatCurrency(item.price)}</td>
-          <td class="py-2.5 text-right font-bold text-slate-900">${formatCurrency(lineTotal)}</td>
-        `;
+        tr.innerHTML = `<td class="py-2.5 pr-2 font-medium text-slate-800">${escapeHtml(item.desc) || '-'}</td><td class="py-2.5 text-center text-slate-600">${item.qty}</td><td class="py-2.5 text-right text-slate-600">${formatCurrency(item.price)}</td><td class="py-2.5 text-right font-bold text-slate-900">${formatCurrency(lineTotal)}</td>`;
         tbody.appendChild(tr);
       });
 
       const breakdownEl = document.getElementById('prevBreakdownRows');
       breakdownEl.innerHTML = '';
-      let finalTotal = subtotal;
+
+      // Calcolo sconto globale
+      const discVal = Math.max(0, parseFloat(document.getElementById('docDiscountValue')?.value) || 0);
+      const discType = document.getElementById('docDiscountType')?.value || 'percent';
+      const discLabel = (document.getElementById('docDiscountLabel')?.value || '').trim();
+      const rawDiscount = discType === 'percent' ? subtotal * (discVal / 100) : discVal;
+      const discountAmount = Math.min(subtotal, rawDiscount);
+      const discountedSubtotal = Math.max(0, subtotal - discountAmount);
+
+      let finalTotal = discountedSubtotal;
+      const discName = discLabel ? `Sconto (${escapeHtml(discLabel)})` : (discType === 'percent' ? `Sconto (${discVal}%)` : 'Sconto');
+
+      if (discountAmount > 0) {
+        breakdownEl.innerHTML += `
+          <div class="flex justify-between"><span>Subtotale:</span><span class="font-semibold">${formatCurrency(subtotal)}</span></div>
+          <div class="flex justify-between text-emerald-600"><span>${discName}:</span><span class="font-semibold">- ${formatCurrency(discountAmount)}</span></div>
+        `;
+      }
 
       if (currentDocRegime === 'forfettario') {
         const hasBollo = currentDocMode === 'invoice' && document.getElementById('docBolloChk').checked;
         if (hasBollo) {
           breakdownEl.innerHTML += `
-            <div class="flex justify-between"><span>Imponibile:</span><span class="font-semibold">${formatCurrency(subtotal)}</span></div>
+            <div class="flex justify-between"><span>Imponibile:</span><span class="font-semibold">${formatCurrency(discountedSubtotal)}</span></div>
             <div class="flex justify-between"><span>Imposta di bollo:</span><span class="font-semibold">+ 2,00 €</span></div>
           `;
           finalTotal += 2;
         }
-        const showForfText = document.getElementById('docForfNoteChk').checked;
-        document.getElementById('prevForfettarioText').style.display = showForfText ? 'block' : 'none';
+        document.getElementById('prevForfettarioText').style.display = document.getElementById('docForfNoteChk').checked ? 'block' : 'none';
       } else {
         document.getElementById('prevForfettarioText').style.display = 'none';
         const hasCassa = document.getElementById('docCassa4Chk').checked;
         const hasRitenuta = document.getElementById('docRitenuta20Chk').checked;
         const ivaRate = parseFloat(document.getElementById('docIvaRate').value) || 0;
-
-        const cassaAmount = hasCassa ? subtotal * 0.04 : 0;
-        const taxableBase = subtotal + cassaAmount;
+        const cassaAmount = hasCassa ? discountedSubtotal * 0.04 : 0;
+        const taxableBase = discountedSubtotal + cassaAmount;
         const ivaAmount = taxableBase * (ivaRate / 100);
-        const ritenutaAmount = hasRitenuta ? subtotal * 0.20 : 0;
+        const ritenutaAmount = hasRitenuta ? discountedSubtotal * 0.20 : 0;
 
-        breakdownEl.innerHTML += `<div class="flex justify-between"><span>Imponibile:</span><span class="font-semibold">${formatCurrency(subtotal)}</span></div>`;
-        if (hasCassa) {
-          breakdownEl.innerHTML += `<div class="flex justify-between"><span>Rivalsa INPS/Cassa (4%):</span><span class="font-semibold">+ ${formatCurrency(cassaAmount)}</span></div>`;
-        }
+        breakdownEl.innerHTML += `<div class="flex justify-between"><span>Imponibile:</span><span class="font-semibold">${formatCurrency(discountedSubtotal)}</span></div>`;
+        if (hasCassa) breakdownEl.innerHTML += `<div class="flex justify-between"><span>Rivalsa INPS/Cassa (4%):</span><span class="font-semibold">+ ${formatCurrency(cassaAmount)}</span></div>`;
         breakdownEl.innerHTML += `<div class="flex justify-between"><span>IVA (${ivaRate}%):</span><span class="font-semibold">+ ${formatCurrency(ivaAmount)}</span></div>`;
-        if (hasRitenuta) {
-          breakdownEl.innerHTML += `<div class="flex justify-between text-rose-600"><span>Ritenuta d'acconto (20%):</span><span class="font-semibold">- ${formatCurrency(ritenutaAmount)}</span></div>`;
-        }
-
+        if (hasRitenuta) breakdownEl.innerHTML += `<div class="flex justify-between text-rose-600"><span>Ritenuta d'acconto (20%):</span><span class="font-semibold">- ${formatCurrency(ritenutaAmount)}</span></div>`;
         finalTotal = taxableBase + ivaAmount - ritenutaAmount;
       }
 
-      const totLabel = document.getElementById('prevTotalLabel');
-      if (currentLang === 'it') {
-        totLabel.textContent = currentDocMode === 'invoice' ? 'NETTO A PAGARE' : 'TOTALE PREVENTIVO';
-      } else {
-        totLabel.textContent = currentDocMode === 'invoice' ? 'TOTAL DUE' : 'TOTAL ESTIMATE';
-      }
-
+      latestDocTotal = finalTotal;
+      document.getElementById('prevTotalLabel').textContent = currentLang === 'it' ? (currentDocMode === 'invoice' ? 'NETTO A PAGARE' : 'TOTALE PREVENTIVO') : (currentDocMode === 'invoice' ? 'TOTAL DUE' : 'TOTAL ESTIMATE');
       document.getElementById('prevGrandTotal').textContent = formatCurrency(finalTotal);
       document.getElementById('prevNotes').textContent = document.getElementById('docNotesInput').value;
+
+      const ibanInputVal = document.getElementById('docIbanInput').value;
+      renderSepaQr(ibanInputVal, senderName, finalTotal, `${docNum} - ${clientName}`);
+      updateMessageTemplate();
+    }
+
+    // ARCHIVIO LOCALE
+    function getArchive() { try { return JSON.parse(localStorage.getItem(ARCHIVE_KEY) || '[]'); } catch { return []; } }
+    function setArchive(list) { localStorage.setItem(ARCHIVE_KEY, JSON.stringify(list)); renderArchive(); }
+
+    function saveCurrentToArchive() {
+      const list = getArchive();
+      const entry = {
+        id: String(Date.now()),
+        mode: currentDocMode,
+        regime: currentDocRegime,
+        number: document.getElementById('docNumber').value || 'DOC-01',
+        date: document.getElementById('docDate').value || '',
+        clientName: document.getElementById('docClientName').value || 'Cliente',
+        clientInfo: document.getElementById('docClientInfo').value || '',
+        notes: document.getElementById('docNotesInput').value || '',
+        discountValue: parseFloat(document.getElementById('docDiscountValue').value) || 0,
+        discountType: document.getElementById('docDiscountType').value || 'percent',
+        discountLabel: document.getElementById('docDiscountLabel').value || '',
+        items: JSON.parse(JSON.stringify(docItems)),
+        total: latestDocTotal,
+        status: currentDocMode === 'invoice' ? 'Emessa' : 'Bozza'
+      };
+      list.unshift(entry);
+      setArchive(list.slice(0, 30));
+      showProfileToast('✓ Salvato in archivio locale');
+    }
+
+    function getStatusBadgeClass(status) {
+      if (status === 'Pagato') return 'bg-emerald-50 text-emerald-700 border border-emerald-300';
+      if (status === 'Emessa') return 'bg-blue-50 text-blue-700 border border-blue-300';
+      return 'bg-slate-100 text-slate-700 border border-slate-300';
+    }
+
+    function renderArchive() {
+      const list = getArchive();
+      const ul = document.getElementById('archiveList');
+      document.getElementById('archiveCount').textContent = String(list.length);
+      ul.innerHTML = '';
+      list.forEach(item => {
+        const statusClass = getStatusBadgeClass(item.status);
+        const isPaid = item.status === 'Pagato';
+        const li = document.createElement('li');
+        li.className = 'bg-slate-50 border border-slate-200 rounded-lg p-2 text-[11px] flex flex-col gap-1';
+        li.innerHTML = `
+          <div class="flex justify-between font-bold text-slate-800">
+            <span>${escapeHtml(item.number)} • ${escapeHtml(item.clientName)}</span>
+            <span>${formatCurrency(item.total || 0)}</span>
+          </div>
+          <div class="flex items-center justify-between gap-1 text-[10px]">
+            <span class="px-1.5 py-0.5 rounded font-bold ${statusClass}">${escapeHtml(item.status)}</span>
+            <div class="flex gap-1">
+              <button type="button" onclick="loadArchiveItem('${item.id}')" class="px-1.5 py-0.5 rounded bg-white border border-slate-300 font-bold cursor-pointer">Apri</button>
+              ${item.mode === 'quote' && !isPaid ? `<button type="button" onclick="convertQuoteToInvoice('${item.id}')" class="px-1.5 py-0.5 rounded bg-blue-600 text-white font-bold cursor-pointer">→ Fattura</button>` : ''}
+              ${!isPaid ? `<button type="button" onclick="markArchivePaid('${item.id}')" class="px-1.5 py-0.5 rounded bg-emerald-600 text-white font-bold cursor-pointer">Pagato</button>` : ''}
+              <button type="button" onclick="deleteArchiveItem('${item.id}')" class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 font-bold cursor-pointer">✕</button>
+            </div>
+          </div>
+        `;
+        ul.appendChild(li);
+      });
+    }
+
+    function loadArchiveItem(id) {
+      const item = getArchive().find(x => x.id === id);
+      if (!item) return;
+      switchMainTab(item.mode);
+      setDocRegime(item.regime || 'forfettario');
+      document.getElementById('docNumber').value = item.number;
+      if (item.date) document.getElementById('docDate').value = item.date;
+      document.getElementById('docClientName').value = item.clientName;
+      document.getElementById('docClientInfo').value = item.clientInfo || '';
+      document.getElementById('docNotesInput').value = item.notes || '';
+      document.getElementById('docDiscountValue').value = item.discountValue || 0;
+      document.getElementById('docDiscountType').value = item.discountType || 'percent';
+      document.getElementById('docDiscountLabel').value = item.discountLabel || '';
+      docItems = Array.isArray(item.items) && item.items.length ? item.items : docItems;
+      renderDocRowsEditor();
+      updateDocPreview();
+    }
+
+    function convertQuoteToInvoice(id) {
+      const list = getArchive();
+      const idx = list.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      list[idx].mode = 'invoice';
+      list[idx].number = list[idx].number.replace(/^PREV-/i, 'FATT-');
+      list[idx].status = 'Emessa';
+      setArchive(list);
+      loadArchiveItem(id);
+    }
+
+    function markArchivePaid(id) {
+      const list = getArchive();
+      const idx = list.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      list[idx].status = 'Pagato';
+      setArchive(list);
+    }
+
+    function deleteArchiveItem(id) {
+      setArchive(getArchive().filter(x => x.id !== id));
+    }
+
+    // MESSAGGI EMAIL / WHATSAPP
+    function updateMessageTemplate() {
+      const tone = document.getElementById('msgTone').value;
+      const docNum = document.getElementById('docNumber').value || 'DOC-01';
+      const client = document.getElementById('docClientName').value || 'Cliente';
+      const sender = document.getElementById('docSenderName').value || 'NG Web Designer';
+      const total = formatCurrency(latestDocTotal);
+      const docLabel = currentDocMode === 'invoice' ? 'fattura' : 'preventivo';
+
+      const templates = {
+        formal: `Gentile ${client}, in allegato trova il ${docLabel} ${docNum} per un importo di ${total}. Resto a disposizione per eventuali chiarimenti. Cordiali saluti, ${sender}.`,
+        friendly: `Ciao ${client}! Ti invio il ${docLabel} ${docNum} (${total}). Se hai domande o vuoi fare modifiche scrivimi pure qui.`,
+        reminder: `Ciao ${client}, ti scrivo un promemoria gentile per la ${docLabel} ${docNum} (${total}). Se hai già provveduto al pagamento ignora pure questo messaggio.`
+      };
+      document.getElementById('msgTemplate').value = templates[tone] || templates.formal;
+    }
+
+    async function copyMessageTemplate() {
+      const text = document.getElementById('msgTemplate').value;
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        const btn = document.getElementById('btnCopyMsg');
+        const prev = btn.textContent;
+        btn.textContent = '✓ Copiato!';
+        setTimeout(() => btn.textContent = prev, 1800);
+      } catch (e) {}
     }
 
     async function downloadDocPDF() {
       const element = document.getElementById('docPaper');
       const btn = document.getElementById('btnDownloadPdf');
-      const originalBtnText = btn.textContent;
+      const original = btn.textContent;
       const docNum = (document.getElementById('docNumber').value || 'documento').replace(/[^a-z0-9]/gi, '_').toLowerCase();
-
       btn.disabled = true;
-      btn.textContent = currentLang === 'it' ? '⏳ GENERAZIONE PDF IN CORSO...' : '⏳ GENERATING PDF...';
-
-      const currentScrollY = window.scrollY;
+      btn.textContent = currentLang === 'it' ? '⏳ GENERAZIONE PDF...' : '⏳ GENERATING PDF...';
+      const scrollY = window.scrollY;
       window.scrollTo(0, 0);
       element.classList.add('pdf-export-mode');
-
-      const opt = {
-        margin: [10, 10, 10, 10],
-        filename: `${docNum}.pdf`,
-        image: { type: 'png', quality: 1 },
-        html2canvas: { scale: 2, useCORS: true, scrollX: 0, scrollY: 0, backgroundColor: '#ffffff' },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-      };
-
       try {
-        await html2pdf().set(opt).from(element).save();
-      } catch (err) {
-        console.error('Errore generazione PDF:', err);
-        alert(currentLang === 'it' ? 'Errore durante la creazione del PDF. Riprova.' : 'Error generating PDF. Please try again.');
+        await html2pdf().set({
+          margin: [10, 10, 10, 10],
+          filename: `${docNum}.pdf`,
+          image: { type: 'png', quality: 1 },
+          html2canvas: { scale: 2, useCORS: true, scrollX: 0, scrollY: 0, backgroundColor: '#ffffff' },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        }).from(element).save();
       } finally {
         element.classList.remove('pdf-export-mode');
-        window.scrollTo(0, currentScrollY);
+        window.scrollTo(0, scrollY);
         btn.disabled = false;
-        btn.textContent = originalBtnText;
+        btn.textContent = original;
       }
     }
 
-    // 6. LOGICA SIMULATORE P.IVA (FORFETTARIO & ORDINARIO)
+    // SIMULATORE + TARIFFA ORARIA
     function setSimRegime(regime) {
       currentSimRegime = regime;
-      const btnForf = document.getElementById('simBtnForf');
-      const btnOrd = document.getElementById('simBtnOrd');
-      const forfFields = document.getElementById('simForfFields');
-      const ordFields = document.getElementById('simOrdFields');
+      const isForf = regime === 'forfettario';
+      document.getElementById('simBtnForf').className = isForf ? 'p-3 rounded-xl border-2 border-blue-600 bg-blue-50/70 text-left cursor-pointer transition-all' : 'p-3 rounded-xl border border-slate-200 hover:border-slate-300 bg-white text-left cursor-pointer transition-all';
+      document.getElementById('simBtnOrd').className = !isForf ? 'p-3 rounded-xl border-2 border-blue-600 bg-blue-50/70 text-left cursor-pointer transition-all' : 'p-3 rounded-xl border border-slate-200 hover:border-slate-300 bg-white text-left cursor-pointer transition-all';
+      document.getElementById('simForfFields').classList.toggle('hidden', !isForf);
+      document.getElementById('simOrdFields').classList.toggle('hidden', isForf);
+      document.getElementById('rowSimCosts').classList.toggle('hidden', isForf);
       const slider = document.getElementById('taxRevenueSlider');
-      const maxLbl = document.getElementById('simMaxRevLabel');
-      const rowCosts = document.getElementById('rowSimCosts');
-      const redBox = document.getElementById('inpsReductionBox');
-
-      if (regime === 'forfettario') {
-        btnForf.className = 'p-3 rounded-xl border-2 border-blue-600 bg-blue-50/70 text-left cursor-pointer transition-all';
-        btnOrd.className = 'p-3 rounded-xl border border-slate-200 hover:border-slate-300 bg-white text-left cursor-pointer transition-all';
-        forfFields.classList.remove('hidden');
-        ordFields.classList.add('hidden');
-        rowCosts.classList.add('hidden');
-        slider.max = 85000;
-        maxLbl.textContent = 'Max 85.000 €';
-        toggleInpsReduction();
-      } else {
-        btnOrd.className = 'p-3 rounded-xl border-2 border-blue-600 bg-blue-50/70 text-left cursor-pointer transition-all';
-        btnForf.className = 'p-3 rounded-xl border border-slate-200 hover:border-slate-300 bg-white text-left cursor-pointer transition-all';
-        ordFields.classList.remove('hidden');
-        forfFields.classList.add('hidden');
-        rowCosts.classList.remove('hidden');
-        redBox.classList.add('hidden');
-        slider.max = 200000;
-        maxLbl.textContent = currentLang === 'it' ? 'Nessun limite (fino a 200k €)' : 'No cap (up to €200k)';
-      }
-
+      slider.max = isForf ? 85000 : 200000;
+      document.getElementById('simMaxRevLabel').textContent = isForf ? 'Max 85.000 €' : (currentLang === 'it' ? 'Nessun limite (fino a 200k €)' : 'No cap (up to €200k)');
+      if (!isForf) document.getElementById('inpsReductionBox').classList.add('hidden');
+      else toggleInpsReduction();
       calculateTaxSim();
     }
 
     function toggleInpsReduction() {
       const type = document.getElementById('taxInpsType').value;
-      const box = document.getElementById('inpsReductionBox');
-      if (currentSimRegime === 'forfettario' && (type === 'artigiani' || type === 'commercianti')) {
-        box.classList.remove('hidden');
-      } else {
-        box.classList.add('hidden');
-      }
+      document.getElementById('inpsReductionBox').classList.toggle('hidden', !(currentSimRegime === 'forfettario' && (type === 'artigiani' || type === 'commercianti')));
     }
 
-    function formatEuro(val) {
-      return Math.round(val).toLocaleString('it-IT') + ' €';
-    }
+    function formatEuro(val) { return Math.round(val).toLocaleString('it-IT') + ' €'; }
 
     function calculateIrpef2026(taxableBase) {
       if (taxableBase <= 0) return 0;
-      let irpef = 0;
-      if (taxableBase <= 28000) {
-        irpef = taxableBase * 0.23;
-      } else if (taxableBase <= 50000) {
-        irpef = 28000 * 0.23 + (taxableBase - 28000) * 0.35;
+      let irpef = taxableBase <= 28000 ? taxableBase * 0.23 : taxableBase <= 50000 ? 28000 * 0.23 + (taxableBase - 28000) * 0.35 : 28000 * 0.23 + 22000 * 0.35 + (taxableBase - 50000) * 0.43;
+      return irpef + taxableBase * 0.02;
+    }
+
+    function computeNetForRevenue(revenue) {
+      const inpsType = document.getElementById('taxInpsType').value;
+      const sogliaMinimale = 18555;
+      let deductibleCosts = 0, grossProfit = 0, inps = 0, incomeTax = 0;
+
+      if (currentSimRegime === 'forfettario') {
+        const coeff = parseFloat(document.getElementById('taxCoeff').value);
+        const taxRate = parseFloat(document.querySelector('input[name="taxRate"]:checked').value);
+        const hasReduction35 = document.getElementById('inpsReduction35').checked;
+        grossProfit = revenue * coeff;
+        if (revenue > 0) {
+          if (inpsType === 'separata') inps = grossProfit * 0.2607;
+          else if (inpsType === 'artigiani') { inps = 4460 + Math.max(0, grossProfit - sogliaMinimale) * 0.24; if (hasReduction35) inps *= 0.65; }
+          else if (inpsType === 'commercianti') { inps = 4549 + Math.max(0, grossProfit - sogliaMinimale) * 0.2448; if (hasReduction35) inps *= 0.65; }
+        }
+        incomeTax = Math.max(0, grossProfit - inps) * taxRate;
       } else {
-        irpef = 28000 * 0.23 + 22000 * 0.35 + (taxableBase - 50000) * 0.43;
+        deductibleCosts = Math.max(0, parseFloat(document.getElementById('simDeductibleCosts').value) || 0);
+        grossProfit = Math.max(0, revenue - deductibleCosts);
+        if (revenue > 0) {
+          if (inpsType === 'separata') inps = grossProfit * 0.2607;
+          else if (inpsType === 'artigiani') { inps = 4460 + Math.max(0, grossProfit - sogliaMinimale) * 0.24; }
+          else if (inpsType === 'commercianti') { inps = 4549 + Math.max(0, grossProfit - sogliaMinimale) * 0.2448; }
+        }
+        incomeTax = calculateIrpef2026(Math.max(0, grossProfit - inps));
       }
-      const addizionali = taxableBase * 0.02;
-      return irpef + addizionali;
+      const netYearly = Math.max(0, revenue - deductibleCosts - inps - incomeTax);
+      return { deductibleCosts, grossProfit, inps, incomeTax, netYearly };
     }
 
     function calculateTaxSim() {
       const revenue = Math.max(0, parseFloat(document.getElementById('taxRevenue').value) || 0);
       const maxSlider = currentSimRegime === 'forfettario' ? 85000 : 200000;
       document.getElementById('taxRevenueSlider').value = Math.min(maxSlider, revenue);
+      const r = computeNetForRevenue(revenue);
 
-      const inpsType = document.getElementById('taxInpsType').value;
-      const sogliaMinimale = 18555;
-
-      let deductibleCosts = 0;
-      let grossProfit = 0;
-      let inps = 0;
-      let incomeTax = 0;
-
-      if (currentSimRegime === 'forfettario') {
-        const coeff = parseFloat(document.getElementById('taxCoeff').value);
-        const taxRate = parseFloat(document.querySelector('input[name="taxRate"]:checked').value);
-        const hasReduction35 = document.getElementById('inpsReduction35').checked;
-
-        grossProfit = revenue * coeff;
-
-        if (revenue > 0) {
-          if (inpsType === 'separata') {
-            inps = grossProfit * 0.2607;
-          } else if (inpsType === 'artigiani') {
-            const eccedenza = Math.max(0, grossProfit - sogliaMinimale) * 0.24;
-            inps = 4460 + eccedenza;
-            if (hasReduction35) inps *= 0.65;
-          } else if (inpsType === 'commercianti') {
-            const eccedenza = Math.max(0, grossProfit - sogliaMinimale) * 0.2448;
-            inps = 4549 + eccedenza;
-            if (hasReduction35) inps *= 0.65;
-          }
-        }
-
-        const netTaxable = Math.max(0, grossProfit - inps);
-        incomeTax = netTaxable * taxRate;
-      } else {
-        deductibleCosts = Math.max(0, parseFloat(document.getElementById('simDeductibleCosts').value) || 0);
-        grossProfit = Math.max(0, revenue - deductibleCosts);
-
-        if (revenue > 0) {
-          if (inpsType === 'separata') {
-            inps = grossProfit * 0.2607;
-          } else if (inpsType === 'artigiani') {
-            const eccedenza = Math.max(0, grossProfit - sogliaMinimale) * 0.24;
-            inps = 4460 + eccedenza;
-          } else if (inpsType === 'commercianti') {
-            const eccedenza = Math.max(0, grossProfit - sogliaMinimale) * 0.2448;
-            inps = 4549 + eccedenza;
-          }
-        }
-
-        const irpefTaxable = Math.max(0, grossProfit - inps);
-        incomeTax = calculateIrpef2026(irpefTaxable);
-      }
-
-      const netYearly = Math.max(0, revenue - deductibleCosts - inps - incomeTax);
-      const netMonthly = netYearly / 12;
-
-      document.getElementById('resNetMonthly').textContent = formatEuro(netMonthly);
-      document.getElementById('resNetYearly').textContent = formatEuro(netYearly);
-      document.getElementById('resCosts').textContent = '- ' + formatEuro(deductibleCosts);
-      document.getElementById('resTaxable').textContent = formatEuro(grossProfit);
-      document.getElementById('resInps').textContent = '- ' + formatEuro(inps);
-      document.getElementById('resTax').textContent = '- ' + formatEuro(incomeTax);
+      document.getElementById('resNetMonthly').textContent = formatEuro(r.netYearly / 12);
+      document.getElementById('resNetYearly').textContent = formatEuro(r.netYearly);
+      document.getElementById('resCosts').textContent = '- ' + formatEuro(r.deductibleCosts);
+      document.getElementById('resTaxable').textContent = formatEuro(r.grossProfit);
+      document.getElementById('resInps').textContent = '- ' + formatEuro(r.inps);
+      document.getElementById('resTax').textContent = '- ' + formatEuro(r.incomeTax);
 
       if (revenue > 0) {
-        const pctNet = Math.round((netYearly / revenue) * 100);
-        const pctInps = Math.min(100 - pctNet, Math.round((inps / revenue) * 100));
-        const pctTax = Math.max(0, Math.min(100 - pctNet - pctInps, Math.round((incomeTax / revenue) * 100)));
-
+        const pctNet = Math.round((r.netYearly / revenue) * 100);
+        const pctInps = Math.min(100 - pctNet, Math.round((r.inps / revenue) * 100));
+        const pctTax = Math.max(0, Math.min(100 - pctNet - pctInps, Math.round((r.incomeTax / revenue) * 100)));
         document.getElementById('pctNetLabel').textContent = (currentLang === 'it' ? 'Netto: ' : 'Net: ') + pctNet + '%';
         document.getElementById('pctInpsLabel').textContent = 'INPS: ' + pctInps + '%';
         document.getElementById('pctTaxLabel').textContent = (currentLang === 'it' ? 'Tasse: ' : 'Tax: ') + pctTax + '%';
-
         document.getElementById('barNet').style.width = pctNet + '%';
         document.getElementById('barInps').style.width = pctInps + '%';
         document.getElementById('barTax').style.width = pctTax + '%';
-      } else {
-        document.getElementById('pctNetLabel').textContent = (currentLang === 'it' ? 'Netto: 0%' : 'Net: 0%');
-        document.getElementById('pctInpsLabel').textContent = 'INPS: 0%';
-        document.getElementById('pctTaxLabel').textContent = (currentLang === 'it' ? 'Tasse: 0%' : 'Tax: 0%');
-
-        document.getElementById('barNet').style.width = '0%';
-        document.getElementById('barInps').style.width = '0%';
-        document.getElementById('barTax').style.width = '0%';
       }
+      calculateHourlyRate();
     }
 
-    // Inizializzazione all'apertura
+    function calculateHourlyRate() {
+      const targetYear = Math.max(0, (parseFloat(document.getElementById('targetNetMonth').value) || 0) * 12);
+      const hoursWeek = Math.max(1, parseFloat(document.getElementById('billableHoursWeek').value) || 25);
+      const vacWeeks = Math.min(50, Math.max(0, parseFloat(document.getElementById('vacationWeeks').value) || 0));
+      const totalHoursYear = (52 - vacWeeks) * hoursWeek;
+
+      let lo = 0, hi = 300000;
+      for (let i = 0; i < 40; i++) {
+        const mid = (lo + hi) / 2;
+        if (computeNetForRevenue(mid).netYearly < targetYear) lo = mid; else hi = mid;
+      }
+      const reqRev = (lo + hi) / 2;
+      const hourly = reqRev / totalHoursYear;
+      document.getElementById('hourlyResultBox').innerHTML = `
+        <div>Fatturato necessario: <strong>${formatEuro(reqRev)}/anno</strong> (${formatEuro(reqRev / 12)}/mese)</div>
+        <div>Tariffa oraria minima: <strong class="text-blue-700">${hourly.toFixed(2)} €/ora</strong> su ${Math.round(totalHoursYear)} ore/anno</div>
+      `;
+    }
+
     setLanguage(currentLang);
     initDocEditor();
     calculateTaxSim();
