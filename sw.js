@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'ng-tool-v5';
+const CACHE_VERSION = 'ng-tool-v6';
 const STATIC_ASSETS = [
   './',
   './index.html',

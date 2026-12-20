@@ -20,7 +20,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="NG Tool" />
-  <link rel="apple-touch-icon" href="./Immagini/logoapp.jpeg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./Immagini/logoapp.jpeg" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -133,8 +133,20 @@
       from { opacity: 0; transform: translateY(6px) scale(0.99); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+
     .animate-section { animation: fadeSlideUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     .animate-row { animation: rowAppear 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .xmas-bulb {
+      transform-origin: top center;
+      animation: gentleSway 3.6s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .xmas-bulb { animation: none; }
+    }
 
     .btn-interactive {
       transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, box-shadow 0.2s ease;
@@ -167,9 +179,14 @@
             <img src="./Immagini/logotool1.jpeg" alt="Business Kit Italia by NG Web Designer" class="h-11 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]">
           </a>
           <div>
-            <span class="font-extrabold text-slate-900 text-lg tracking-tight block leading-none">
-              BUSINESS KIT <span class="text-blue-600">ITALIA</span>
-            </span>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-extrabold text-slate-900 text-lg tracking-tight leading-none">
+                BUSINESS KIT <span class="text-blue-600">ITALIA</span>
+              </span>
+              <span data-xmas-badge class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200" data-i18n="xmas_badge">
+                🎄 Buone Feste
+              </span>
+            </div>
             <span class="text-[11px] text-slate-500 font-medium">by NG Web Designer</span>
           </div>
         </div>
@@ -204,6 +221,34 @@
       </nav>
     </div>
 
+    <!-- Fascia decorativa natalizia discreta + toggle -->
+    <div id="xmasDecor" class="border-t border-slate-200/70 bg-gradient-to-r from-blue-50/50 via-white to-emerald-50/40">
+      <div class="max-w-6xl mx-auto px-4 py-1 flex items-center justify-between gap-3">
+        <svg viewBox="0 0 600 28" class="h-6 w-full max-w-md text-slate-300" aria-hidden="true">
+          <path d="M0,4 Q150,22 300,6 T600,10" fill="none" stroke="currentColor" stroke-width="1.2" />
+          <g class="xmas-bulb" style="animation-delay:0s">
+            <line x1="95" y1="9" x2="95" y2="14" stroke="#94a3b8" stroke-width="1.2" />
+            <circle cx="95" cy="19" r="4.5" fill="#dc2626" />
+          </g>
+          <g class="xmas-bulb" style="animation-delay:-0.9s">
+            <line x1="210" y1="13" x2="210" y2="18" stroke="#94a3b8" stroke-width="1.2" />
+            <circle cx="210" cy="23" r="4.5" fill="#16a34a" />
+          </g>
+          <g class="xmas-bulb" style="animation-delay:-1.7s">
+            <line x1="330" y1="8" x2="330" y2="13" stroke="#94a3b8" stroke-width="1.2" />
+            <circle cx="330" cy="18" r="4.5" fill="#d97706" />
+          </g>
+          <g class="xmas-bulb" style="animation-delay:-2.5s">
+            <line x1="465" y1="12" x2="465" y2="17" stroke="#94a3b8" stroke-width="1.2" />
+            <circle cx="465" cy="22" r="4.5" fill="#2563eb" />
+          </g>
+        </svg>
+        <button type="button" id="xmasToggleBtn" onclick="toggleXmasDecor()" class="text-[10px] font-bold text-slate-500 hover:text-slate-800 whitespace-nowrap cursor-pointer" data-i18n="xmas_hide">
+          🎄 Nascondi addobbi
+        </button>
+      </div>
+    </div>
+
     <!-- Guida rapida installazione iPhone / Safari -->
     <div id="iosInstallBanner" class="hidden bg-blue-50 border-t border-blue-200">
       <div class="max-w-6xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3 text-xs text-blue-950">
@@ -214,6 +259,13 @@
       </div>
     </div>
   </header>
+
+  <!-- Bottone discreto per riattivare gli addobbi se nascosti -->
+  <div id="xmasRestoreBar" class="hidden max-w-6xl mx-auto w-full px-4 pt-2 flex justify-end">
+    <button type="button" onclick="toggleXmasDecor()" class="text-[10px] font-bold text-slate-500 hover:text-slate-800 bg-white border border-slate-200 rounded-full px-2.5 py-0.5 cursor-pointer" data-i18n="xmas_show">
+      🎄 Mostra addobbi
+    </button>
+  </div>
 
   <!-- MAIN -->
   <main class="max-w-6xl mx-auto w-full px-4 py-8 flex-grow">
@@ -834,7 +886,7 @@
   <!-- FOOTER -->
   <footer class="bg-white border-t border-slate-200 py-5 mt-4">
     <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-500">
-      <p data-i18n="footer_text">Strumenti gratuiti per freelance, artigiani e piccole attività in Italia.</p>
+      <p data-i18n="footer_text">Buone Feste • Strumenti gratuiti per freelance, artigiani e piccole attività in Italia.</p>
       <p>© 2026 <a href="https://ngwebdesigner.com" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold hover:underline">NG Web Designer</a></p>
     </div>
   </footer>
@@ -856,6 +908,7 @@
       /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
 
     const ARCHIVE_KEY = 'bk_docs_archive_v1';
+    const XMAS_OFF_KEY = 'bk_xmas_off';
 
     function escapeHtml(str) {
       return String(str || '')
@@ -866,6 +919,7 @@
     const i18n = {
       it: {
         nav_quote: "1. Preventivi", nav_invoice: "2. Fatture", nav_summary: "3. Riepilogo", nav_tax: "4. Simulatore",
+        xmas_badge: "🎄 Buone Feste", xmas_hide: "🎄 Nascondi addobbi", xmas_show: "🎄 Mostra addobbi",
         pwa_install_btn: "⬇ Installa App",
         pwa_ios_hint: "Su iPhone/iPad (Safari): tocca Condividi (quadrato con freccia) e poi Aggiungi a Home per installare l'app.",
         q_date: "Data", q_logo_sec: "Logo Aziendale (Opzionale)", q_logo_upload: "📁 Carica immagine logo (PNG, JPG)", q_logo_remove: "Rimuovi logo",
@@ -894,11 +948,12 @@
         faq_q1: "Come si calcola il netto della Partita IVA nel Regime Forfettario 2026?", faq_a1: "Nel Regime Forfettario il reddito imponibile si ottiene moltiplicando il fatturato incassato per il coefficiente di redditività legato al proprio codice ATECO (es. 78% per professionisti, 67% per artigiani, 40% per commercio e ristorazione). Dal reddito imponibile si deducono i contributi INPS versati e si applica l'imposta sostitutiva al 5% per i primi 5 anni di nuova attività o al 15% dal 6° anno.",
         faq_q2: "Quando è obbligatoria la marca da bollo da 2,00 € in fattura?", faq_a2: "Sulle fatture emesse senza IVA (come nel Regime Forfettario) va applicata l'imposta di bollo da 2,00 € ogni volta che l'importo del documento supera i 77,47 €. Sui preventivi non va invece mai applicata la marca da bollo.",
         faq_q3: "I miei dati aziendali, il logo e i preventivi sono al sicuro?", faq_a3: "Assolutamente sì. Nessun dato viene inviato a server esterni: tutto viene elaborato localmente sul tuo telefono o computer. Puoi salvare automaticamente la tua intestazione e il tuo logo nel browser ed esportare un file di backup .json da ricaricare su qualsiasi altro dispositivo.",
-        footer_text: "Strumenti gratuiti per freelance, artigiani e piccole attività in Italia.",
+        footer_text: "Buone Feste • Strumenti gratuiti per freelance, artigiani e piccole attività in Italia.",
         toast_exported: "✓ Profilo (dati + logo) esportato con successo!", toast_imported: "✓ Profilo caricato e applicato con successo!", toast_import_err: "✕ File non valido. Seleziona un file .json esportato da Business Kit."
       },
       en: {
         nav_quote: "1. Quotes", nav_invoice: "2. Invoices", nav_summary: "3. Summary", nav_tax: "4. Simulator",
+        xmas_badge: "🎄 Season's Greetings", xmas_hide: "🎄 Hide decor", xmas_show: "🎄 Show decor",
         pwa_install_btn: "⬇ Install App",
         pwa_ios_hint: "On iPhone/iPad (Safari): tap Share (square with arrow) and then Add to Home Screen to install the app.",
         q_date: "Date", q_logo_sec: "Company Logo (Optional)", q_logo_upload: "📁 Upload logo image (PNG, JPG)", q_logo_remove: "Remove logo",
@@ -927,10 +982,27 @@
         faq_q1: "How is net income calculated under Italy's Regime Forfettario 2026?", faq_a1: "Your gross revenue is multiplied by the ATECO profitability coefficient (from 40% to 86%) to determine your taxable base. INPS social security contributions are deducted, and the remaining amount is taxed at 5% (for the first 5 years) or 15%.",
         faq_q2: "When is the €2.00 stamp duty (Marca da Bollo) required on an invoice?", faq_a2: "For VAT-exempt invoices (such as Regime Forfettario) exceeding €77.47, a €2.00 virtual stamp duty is mandatory. Quotes/estimates never require a stamp duty.",
         faq_q3: "Are my company details, logo, and documents stored securely?", faq_a3: "Yes. Everything runs 100% locally in your browser—no data is ever uploaded to external servers. You can export a .json backup file of your business details and logo anytime.",
-        footer_text: "Free tools for freelancers, artisans, and small businesses in Italy.",
+        footer_text: "Season's Greetings • Free tools for freelancers, artisans, and small businesses in Italy.",
         toast_exported: "✓ Profile (details + logo) exported successfully!", toast_imported: "✓ Profile loaded and applied!", toast_import_err: "✕ Invalid file. Please select a .json file exported from Business Kit."
       }
     };
+
+    // Decorazioni natalizie toggle
+    function applyXmasState(isOff) {
+      const decor = document.getElementById('xmasDecor');
+      const restoreBar = document.getElementById('xmasRestoreBar');
+      const badges = document.querySelectorAll('[data-xmas-badge]');
+      if (decor) decor.classList.toggle('hidden', isOff);
+      if (restoreBar) restoreBar.classList.toggle('hidden', !isOff);
+      badges.forEach(b => b.classList.toggle('hidden', isOff));
+    }
+
+    function toggleXmasDecor() {
+      const isOff = localStorage.getItem(XMAS_OFF_KEY) === '1';
+      const nextOff = !isOff;
+      localStorage.setItem(XMAS_OFF_KEY, nextOff ? '1' : '0');
+      applyXmasState(nextOff);
+    }
 
     // PWA Install helpers
     function initPwaInstall() {
@@ -1726,6 +1798,7 @@
         <div>Tariffa oraria minima: <strong class="text-blue-700">${hourly.toFixed(2)} €/ora</strong> su ${Math.round(totalHoursYear)} ore/anno</div>`;
     }
 
+    applyXmasState(localStorage.getItem(XMAS_OFF_KEY) === '1');
     initPwaInstall();
     setLanguage(currentLang);
     initDocEditor();
